@@ -1,0 +1,7 @@
+target,feature_set,profile,subject_weighted,n_estimators,max_depth,min_samples_leaf,max_features,n_features,candidate_features_per_split,cross_validation_fits,total_trees
+cadence,rhythm_agreement,conservative,False,100,10,20,sqrt,61,7,5,500
+cadence,rhythm_agreement,flexible,False,100,20,5,sqrt,61,7,5,500
+gct,rhythm_agreement,conservative,False,100,10,20,sqrt,61,7,5,500
+gct,rhythm_agreement,flexible,False,100,20,5,sqrt,61,7,5,500
+gct,extended,conservative,False,100,10,20,sqrt,786,28,5,500
+gct,extended,flexible,False,100,20,5,sqrt,786,28,5,500

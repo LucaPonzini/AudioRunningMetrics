@@ -1,0 +1,3 @@
+model,windows,native_valid_predictions,fallback_predictions,native_coverage_percentage
+RMS Modulation,2350,2350,0,100.0
+Ensemble Three-Estimator Median,2350,2350,0,100.0

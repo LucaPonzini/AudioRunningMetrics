@@ -1,0 +1,4 @@
+metric,preferred_k,score
+Silhouette,2,0.3084570457012801
+Davies-Bouldin,2,1.650857647107022
+Calinski-Harabasz,2,6203.145163167287

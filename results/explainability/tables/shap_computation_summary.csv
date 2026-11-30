@@ -1,0 +1,4 @@
+component,target,method,reference,explained_windows,retained_features,shap_values,mean_base_value,mean_absolute_reconstruction_error,maximum_reconstruction_error,execution_time_s,additivity_verified
+cadence_rf,cadence,TreeSHAP,tree_path_dependent,200,46,9200,172.08064028933933,7.474909580196254e-14,3.126388037344441e-13,4.608448792001582,True
+gct_rf,gct,TreeSHAP,tree_path_dependent,200,781,156200,274.23346869851053,1.1226575225009583e-13,3.410605131648481e-13,5.5653801250009565,True
+gct_ridge,gct,Linear SHAP,development_background,200,781,156200,284.28293513260047,5.755396159656811e-14,4.547473508864641e-13,0.0934557920008956,True

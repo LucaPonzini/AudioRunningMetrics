@@ -1,0 +1,9 @@
+removed_feature,retained_feature,correlation,removed_family,retained_family
+rhythm_rms_acf_period,rhythm_rms_acf_lag,0.9999999999999997,rhythmic,rhythmic
+rhythm_rms_peak_rate,rhythm_rms_peak_count,1.0,rhythmic,rhythmic
+rhythm_rms_peak_count_cadence,rhythm_rms_peak_count,1.0,rhythmic,rhythmic
+rhythm_rms_modulation_cadence,rhythm_rms_modulation_frequency,1.0,rhythmic,rhythmic
+rhythm_onset_acf_period,rhythm_onset_acf_lag,1.0,rhythmic,rhythmic
+rhythm_onset_peak_rate,rhythm_onset_peak_count,1.0,rhythmic,rhythmic
+rhythm_onset_peak_count_cadence,rhythm_onset_peak_count,0.9999999999999999,rhythmic,rhythmic
+rhythm_onset_modulation_cadence,rhythm_onset_modulation_frequency,1.0,rhythmic,rhythmic

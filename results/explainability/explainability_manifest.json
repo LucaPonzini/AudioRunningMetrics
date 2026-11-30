@@ -1,0 +1,193 @@
+{
+    "project": "SoundTrackDB",
+    "notebook": "06_explainability",
+    "protocol_version": "1.0.0",
+    "random_state": 42,
+    "primary_metric": "subject_balanced_mae",
+    "upstream_manifests": {
+        "final_model_manifest_sha256": "defdf28aad6a312d78d946ee4fc493e7bc73a8ad16ada0f50bdaab528c4baec2",
+        "held_out_evaluation_manifest_sha256": "5f36794ba3d65072ad2b52585cf7875a3f5d0712893c0487603bcb20a5bf56fc",
+        "subject_split_sha256": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+        "subject_split_hash_protocol": "SHA-256 of sorted JSON serialization excluding the split_hash field",
+        "upstream_artifacts_verified": 43
+    },
+    "dataset": {
+        "development_subjects": 49,
+        "development_windows": 25023,
+        "held_out_subjects": 12,
+        "held_out_windows": 2350,
+        "subject_disjoint": true
+    },
+    "models": {
+        "cadence": {
+            "component": "cadence_rf",
+            "input_features": 50,
+            "retained_features": 46
+        },
+        "gct": {
+            "components": {
+                "Ridge": "gct_ridge",
+                "Random Forest": "gct_rf",
+                "SVR": "gct_svr"
+            },
+            "weights": {
+                "Ridge": 0.3,
+                "Random Forest": 0.5,
+                "SVR": 0.2
+            },
+            "input_features": 786,
+            "retained_features": {
+                "gct_ridge": 781,
+                "gct_rf": 781,
+                "gct_svr": 781
+            }
+        }
+    },
+    "predictive_performance": [
+        {
+            "target": "cadence",
+            "model": "Random Forest - Rhythmic Only",
+            "unit": "steps_per_minute",
+            "held_out_windows": 2350,
+            "held_out_subjects": 12,
+            "input_features": 50,
+            "mae": 1.7287871354761586,
+            "subject_balanced_mae": 1.6870288811278231,
+            "rmse": 2.7325400257640124,
+            "r2": 0.9478826577122527,
+            "bias": 0.4255827675502119,
+            "subject_balanced_bias": 0.296974086779445,
+            "median_absolute_error": 1.1825365437819215,
+            "worst_subject_mae": 2.700881291095924,
+            "maximum_absolute_error": 25.35295354543669
+        },
+        {
+            "target": "gct",
+            "model": "Weighted Supervised Ensemble",
+            "unit": "milliseconds",
+            "held_out_windows": 2350,
+            "held_out_subjects": 12,
+            "input_features": 786,
+            "mae": 25.728686141933437,
+            "subject_balanced_mae": 27.12157293342248,
+            "rmse": 32.088185549261276,
+            "r2": 0.4022055192534353,
+            "bias": -11.685572400717616,
+            "subject_balanced_bias": -13.044849812482909,
+            "median_absolute_error": 21.608509501244214,
+            "worst_subject_mae": 52.33065873314034,
+            "maximum_absolute_error": 165.83816600595105
+        }
+    ],
+    "explainability": {
+        "methods": [
+            "Mean Decrease in Impurity",
+            "Standardized Ridge coefficients",
+            "Grouped permutation importance",
+            "TreeSHAP",
+            "Analytical interventional Linear SHAP",
+            "Exact interventional grouped Shapley"
+        ],
+        "random_forest_importance_records": 827,
+        "ridge_coefficient_records": 781,
+        "permutation_experiments": 55,
+        "permutation_subject_evaluations": 660,
+        "permutation_repetitions": 5,
+        "feature_level_shap_models": 3,
+        "feature_level_shap_values": 321600,
+        "shap_background_windows": 100,
+        "shap_explanation_windows": 200,
+        "grouped_shap_background_windows": 8,
+        "grouped_shap_explanation_windows": 24,
+        "grouped_shap_coalitions": 128,
+        "grouped_shap_values": 168,
+        "local_prediction_cases": 6,
+        "local_attribution_records": 159,
+        "worst_windows_analyzed": 20
+    },
+    "scientific_findings": {
+        "cadence": {
+            "dominant_rhythmic_group": "modulation",
+            "modulation_mdi_percentage": 75.15527375564385,
+            "modulation_shap_percentage": 70.0787137855254,
+            "modulation_permutation_mae_increase": 7.948803330494227,
+            "modulation_permutation_relative_increase": 471.1717398210898,
+            "worst_window_absolute_error": 25.35295354543669
+        },
+        "gct": {
+            "dominant_ensemble_family": "spectral",
+            "spectral_permutation_mae_increase": 11.031997753375052,
+            "spectral_grouped_shap_importance": 22.830450817948307,
+            "spectral_grouped_shap_percentage": 32.80874874175928,
+            "top_four_family_shap_percentage": 83.35712147458514,
+            "grouped_shap_permutation_rank_correlation": 1.0,
+            "worst_window_absolute_error": 165.83816600595105,
+            "worst_window_reference": 433.5501083875215,
+            "worst_window_prediction": 267.71194238157045,
+            "worst_case_all_components_underestimate": true,
+            "worst_windows_dominant_session_fraction": 0.7
+        }
+    },
+    "limitations": [
+        "Feature importance and Shapley attributions describe predictive associations, not causal biomechanical mechanisms.",
+        "Correlated and redundant acoustic descriptors may share, redistribute or cancel attribution.",
+        "Impurity-based importance can be affected by feature cardinality and training distributions.",
+        "Standardized Ridge coefficient magnitudes do not directly measure predictive reliance.",
+        "Grouped permutation and interventional Shapley methods can generate unrealistic cross-family feature combinations.",
+        "Permutation variability across five repetitions does not constitute a population-level confidence interval.",
+        "TreeSHAP and Linear SHAP use different reference distributions, limiting direct comparison between model components.",
+        "Global feature-level SHAP explanations are based on 200 held-out windows.",
+        "Exact grouped Shapley values are exact for the specified seven-player coalition game and finite background, not for the complete population distribution.",
+        "Grouped ensemble Shapley explanations use 24 held-out windows and only eight development background observations.",
+        "Perfect agreement between two family rankings does not establish statistical independence or robustness to alternative backgrounds.",
+        "Local best, typical and worst predictions are descriptively selected using observed held-out prediction errors.",
+        "Local attribution explains predictions relative to a reference value, rather than directly explaining prediction errors.",
+        "Failure concentration within particular subjects and sessions cannot establish whether the cause is biomechanical, acoustic or related to reference annotations.",
+        "Ground contact time is inferred indirectly from acoustic information rather than measured directly from physical contact.",
+        "The held-out evaluation contains only 12 independent subjects, limiting population-level generalization.",
+        "The YOLO-derived reference annotations may contain measurement uncertainty."
+    ],
+    "software_versions": {
+        "Python": "3.12.0",
+        "Platform": "macOS-27.2.1-arm64-arm-64bit",
+        "NumPy": "2.5.5",
+        "Pandas": "3.1.1",
+        "SciPy": "1.18.1",
+        "Scikit-learn": "1.9.1",
+        "Matplotlib": "3.11.2",
+        "Seaborn": "0.13.2",
+        "PyArrow": "26.0.1",
+        "Joblib": "1.6.0",
+        "SHAP": "0.54.1",
+        "Random state": 42,
+        "Thread limit": 4
+    },
+    "artifacts": {
+        "inventory_path": "results/explainability/explainability_artifact_inventory.csv",
+        "inventory_sha256": "0dbb21bfedd01d514f88492e1eb680ae138282bce1f94e4372fd035251f5c764",
+        "inventoried_files": 84,
+        "total_size_bytes": 9657352,
+        "unique_figures": 12,
+        "figure_files": 24
+    },
+    "status": {
+        "frozen_models_recovered": true,
+        "original_predictions_verified": true,
+        "original_subject_split_verified": true,
+        "upstream_artifact_integrity_verified": true,
+        "model_specific_importance_completed": true,
+        "grouped_permutation_completed": true,
+        "feature_level_shap_completed": true,
+        "ensemble_grouped_shap_completed": true,
+        "local_explainability_completed": true,
+        "failure_analysis_completed": true,
+        "all_additivity_checks_passed": true,
+        "additional_model_fitting": false,
+        "test_set_used_for_model_selection": false,
+        "test_set_used_for_hyperparameter_tuning": false,
+        "test_set_used_for_preprocessing_fit": false,
+        "final_model_configurations_modified": false,
+        "explainability_completed": true,
+        "experimental_pipeline_completed": true
+    }
+}

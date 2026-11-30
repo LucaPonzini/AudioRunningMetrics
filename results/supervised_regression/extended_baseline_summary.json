@@ -1,0 +1,83 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "primary_metric": "subject_balanced_mae",
+    "reference_cadence_model": "RMS Modulation",
+    "reference_cadence_config": {
+        "prediction_column": "rhythm_rms_modulation_cadence",
+        "validity_column": "rhythm_rms_modulation_valid",
+        "envelope": "RMS",
+        "method": "Modulation Spectrum"
+    },
+    "cadence_only_gct_models": {
+        "GCT Cadence-Only Linear": false,
+        "GCT Cadence-Only Subject-Balanced Linear": true
+    },
+    "agreement_estimators": [
+        "RMS Modulation",
+        "Onset Modulation",
+        "RMS IOI",
+        "RMS Autocorrelation"
+    ],
+    "agreement_descriptors": [
+        "n_valid_estimators",
+        "estimator_mean",
+        "estimator_median",
+        "estimator_std",
+        "estimator_range",
+        "estimator_iqr",
+        "rms_modulation_vs_onset_modulation",
+        "rms_modulation_vs_rms_ioi",
+        "rms_modulation_vs_rms_autocorrelation",
+        "reference_consensus_deviation",
+        "estimators_within_5_spm"
+    ],
+    "ensemble_configurations": {
+        "Ensemble Modulation Mean": {
+            "estimators": [
+                "RMS Modulation",
+                "Onset Modulation"
+            ],
+            "aggregation": "mean"
+        },
+        "Ensemble Three-Estimator Median": {
+            "estimators": [
+                "RMS Modulation",
+                "Onset Modulation",
+                "RMS IOI"
+            ],
+            "aggregation": "median"
+        },
+        "Ensemble Four-Estimator Median": {
+            "estimators": [
+                "RMS Modulation",
+                "Onset Modulation",
+                "RMS IOI",
+                "RMS Autocorrelation"
+            ],
+            "aggregation": "median"
+        }
+    },
+    "large_error_threshold_spm": 10.0,
+    "extreme_error_threshold_spm": 20.0,
+    "evaluated_configurations": 19,
+    "total_oof_predictions": 475437,
+    "best_baselines": {
+        "cadence": {
+            "model": "Ensemble Three-Estimator Median",
+            "subject_balanced_mae": 2.1320257519097385,
+            "mae": 1.8335056070006313,
+            "rmse": 4.043731436608018
+        },
+        "gct": {
+            "model": "GCT Cadence-Only Subject-Balanced Linear",
+            "subject_balanced_mae": 36.225324224014464,
+            "mae": 38.13565758918399,
+            "rmse": 47.41520326524471
+        }
+    },
+    "confidence_analysis_exploratory": true,
+    "test_set_used": false,
+    "extended_baseline_evaluation_completed": true
+}

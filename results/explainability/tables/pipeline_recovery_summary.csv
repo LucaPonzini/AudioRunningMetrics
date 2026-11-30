@@ -1,0 +1,5 @@
+component,target,estimator,input_features,retained_features,removed_features,preprocessing,prediction_time_s,model_size_mib
+cadence_rf,cadence,RandomForestRegressor,50,46,4,imputer -> variance -> regressor,0.11517308299880824,7.478244781494141
+gct_ridge,gct,Ridge,786,781,5,imputer -> variance -> scaler -> regressor,0.030377250001038192,0.03722572326660156
+gct_rf,gct,RandomForestRegressor,786,781,5,imputer -> variance -> regressor,0.09953370799848926,7.240889549255371
+gct_svr,gct,SVR,786,781,5,imputer -> variance -> scaler -> regressor,6.721841292001045,55.33654022216797

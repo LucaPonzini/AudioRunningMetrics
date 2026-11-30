@@ -1,0 +1,27 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "development_subjects": 49,
+    "development_windows": 25023,
+    "original_features": 775,
+    "constant_features_removed": 5,
+    "retained_features": 770,
+    "near_constant_features": 3,
+    "almost_perfectly_correlated_features": 8,
+    "pca_configurations": {
+        "full": 770,
+        "reduced": 767,
+        "deduplicated": 759
+    },
+    "clustering_configuration": "deduplicated",
+    "clustering_pca_components": 112,
+    "selected_clusters": 2,
+    "clustering_silhouette": 0.3084570457012801,
+    "clustering_davies_bouldin": 1.650857647107022,
+    "clustering_calinski_harabasz": 6203.145163167287,
+    "mean_initialization_ari": 0.9999612130149792,
+    "subject_cluster_nmi": 0.08176783744693404,
+    "development_analysis_completed": true,
+    "test_set_used_for_fitting": false,
+    "supervised_models_trained": false
+}

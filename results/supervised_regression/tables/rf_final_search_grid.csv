@@ -1,0 +1,13 @@
+target,feature_set,n_estimators,max_depth,min_samples_leaf,max_features,subject_weighted
+cadence,rhythm_agreement,100,10,2,0.3,False
+cadence,rhythm_agreement,100,10,2,0.3,True
+cadence,rhythm_agreement,200,10,2,0.3,False
+cadence,rhythm_agreement,200,10,2,0.3,True
+cadence,rhythm_agreement,300,10,2,0.3,False
+cadence,rhythm_agreement,300,10,2,0.3,True
+gct,extended,100,10,5,sqrt,False
+gct,extended,100,10,5,sqrt,True
+gct,extended,200,10,5,sqrt,False
+gct,extended,200,10,5,sqrt,True
+gct,extended,300,10,5,sqrt,False
+gct,extended,300,10,5,sqrt,True

@@ -1,0 +1,3 @@
+target,subjects,improved_subjects,worsened_subjects,unchanged_subjects,mean_mae_reduction,median_mae_reduction,best_subject,best_subject_mae,worst_subject,worst_subject_mae,maximum_subject_improvement,maximum_subject_worsening
+cadence,12,12,0,0,0.8148865806351612,0.30978271074725505,P51,0.9722941512809962,P04,2.7008812910959223,6.085254145377675,0.0
+gct,12,8,4,0,2.929031779409788,3.4422022521935016,P33,12.38758835351537,P37,52.33065873314034,32.04305455011076,23.657988965630107

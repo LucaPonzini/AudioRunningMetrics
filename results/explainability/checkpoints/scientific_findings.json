@@ -1,0 +1,23 @@
+{
+    "cadence": {
+        "dominant_rhythmic_group": "modulation",
+        "modulation_mdi_percentage": 75.15527375564385,
+        "modulation_shap_percentage": 70.0787137855254,
+        "modulation_permutation_mae_increase": 7.948803330494227,
+        "modulation_permutation_relative_increase": 471.1717398210898,
+        "worst_window_absolute_error": 25.35295354543669
+    },
+    "gct": {
+        "dominant_ensemble_family": "spectral",
+        "spectral_permutation_mae_increase": 11.031997753375052,
+        "spectral_grouped_shap_importance": 22.830450817948307,
+        "spectral_grouped_shap_percentage": 32.80874874175928,
+        "top_four_family_shap_percentage": 83.35712147458514,
+        "grouped_shap_permutation_rank_correlation": 1.0,
+        "worst_window_absolute_error": 165.83816600595105,
+        "worst_window_reference": 433.5501083875215,
+        "worst_window_prediction": 267.71194238157045,
+        "worst_case_all_components_underestimate": true,
+        "worst_windows_dominant_session_fraction": 0.7
+    }
+}

@@ -1,0 +1,4 @@
+configuration,original_dimensions,participation_ratio,effective_rank,numerical_rank,eigenvalues_above_one,near_zero_eigenvalues
+full,770,10.91312974879495,43.97441730689367,740,95,30
+reduced,767,10.829453987201486,43.37215072362599,737,94,30
+deduplicated,759,10.639919732809075,42.789598512811274,737,92,22

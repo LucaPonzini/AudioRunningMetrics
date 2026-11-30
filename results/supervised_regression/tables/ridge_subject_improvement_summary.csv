@@ -1,0 +1,3 @@
+target,subjects,improved_subjects,worsened_subjects,mean_mae_reduction,median_mae_reduction,best_subject_improvement,worst_subject_improvement
+cadence,49,19,30,-0.27913191107745966,-0.116784392457431,0.5702389761173619,-2.255909909740595
+gct,49,27,22,3.2794643216655723,1.0249205058031663,43.70719656146997,-37.04877910172786

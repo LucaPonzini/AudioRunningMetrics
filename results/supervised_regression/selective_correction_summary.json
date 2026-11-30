@@ -1,0 +1,359 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "primary_metric": "subject_balanced_mae",
+    "target": "cadence",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "source_experiments": {
+        "direct_rf": "2aec6e13810f1e97e741115bfa5ad93cbee44659fbce472d3b4a42512a756e45",
+        "residual_rf": "e9fae9285c1fd3875f4dc538c268b996e9264fa9b98ee6e74a9c79ea3f9620ae",
+        "acoustic_reference": "median_three"
+    },
+    "confidence_thresholds": {
+        "estimator_range": [
+            2.0,
+            5.0,
+            10.0,
+            20.0
+        ],
+        "consensus_deviation": [
+            0.5,
+            1.0,
+            2.0,
+            5.0
+        ],
+        "rf_disagreement": [
+            1.0,
+            2.0,
+            5.0,
+            10.0
+        ]
+    },
+    "strategy_configurations": {
+        "Fixed Blend | RF + Acoustic Median 3 | w=0.25": {
+            "strategy": "fixed_blend",
+            "first_model": "Direct RF",
+            "second_model": "Acoustic Median 3",
+            "rf_weight": 0.25
+        },
+        "Fixed Blend | RF + Acoustic Median 3 | w=0.5": {
+            "strategy": "fixed_blend",
+            "first_model": "Direct RF",
+            "second_model": "Acoustic Median 3",
+            "rf_weight": 0.5
+        },
+        "Fixed Blend | RF + Acoustic Median 3 | w=0.75": {
+            "strategy": "fixed_blend",
+            "first_model": "Direct RF",
+            "second_model": "Acoustic Median 3",
+            "rf_weight": 0.75
+        },
+        "Fixed Blend | RF + Residual RF | w=0.25": {
+            "strategy": "fixed_blend",
+            "first_model": "Direct RF",
+            "second_model": "Residual RF",
+            "rf_weight": 0.25
+        },
+        "Fixed Blend | RF + Residual RF | w=0.5": {
+            "strategy": "fixed_blend",
+            "first_model": "Direct RF",
+            "second_model": "Residual RF",
+            "rf_weight": 0.5
+        },
+        "Fixed Blend | RF + Residual RF | w=0.75": {
+            "strategy": "fixed_blend",
+            "first_model": "Direct RF",
+            "second_model": "Residual RF",
+            "rf_weight": 0.75
+        },
+        "Hard Switch | estimator_range | t=2.0": {
+            "strategy": "hard_switch",
+            "descriptor": "estimator_range",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 73.47640171042642
+        },
+        "Soft Blend | estimator_range | t=2.0": {
+            "strategy": "soft_blend",
+            "descriptor": "estimator_range",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.8537848507912736
+        },
+        "Selective Residual | estimator_range | t=2.0": {
+            "strategy": "selective_residual",
+            "descriptor": "estimator_range",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 73.47640171042642
+        },
+        "Hard Switch | estimator_range | t=5.0": {
+            "strategy": "hard_switch",
+            "descriptor": "estimator_range",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 33.76093993525956
+        },
+        "Soft Blend | estimator_range | t=5.0": {
+            "strategy": "soft_blend",
+            "descriptor": "estimator_range",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.6502550909327828
+        },
+        "Selective Residual | estimator_range | t=5.0": {
+            "strategy": "selective_residual",
+            "descriptor": "estimator_range",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 33.76093993525956
+        },
+        "Hard Switch | estimator_range | t=10.0": {
+            "strategy": "hard_switch",
+            "descriptor": "estimator_range",
+            "threshold": 10.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 13.371698037805219
+        },
+        "Soft Blend | estimator_range | t=10.0": {
+            "strategy": "soft_blend",
+            "descriptor": "estimator_range",
+            "threshold": 10.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.42215187234668883
+        },
+        "Selective Residual | estimator_range | t=10.0": {
+            "strategy": "selective_residual",
+            "descriptor": "estimator_range",
+            "threshold": 10.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 13.371698037805219
+        },
+        "Hard Switch | estimator_range | t=20.0": {
+            "strategy": "hard_switch",
+            "descriptor": "estimator_range",
+            "threshold": 20.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 8.192462934100627
+        },
+        "Soft Blend | estimator_range | t=20.0": {
+            "strategy": "soft_blend",
+            "descriptor": "estimator_range",
+            "threshold": 20.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.26145432479185876
+        },
+        "Selective Residual | estimator_range | t=20.0": {
+            "strategy": "selective_residual",
+            "descriptor": "estimator_range",
+            "threshold": 20.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 8.192462934100627
+        },
+        "Hard Switch | consensus_deviation | t=0.5": {
+            "strategy": "hard_switch",
+            "descriptor": "consensus_deviation",
+            "threshold": 0.5,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 54.018303161091794
+        },
+        "Soft Blend | consensus_deviation | t=0.5": {
+            "strategy": "soft_blend",
+            "descriptor": "consensus_deviation",
+            "threshold": 0.5,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.6274144041562416
+        },
+        "Selective Residual | consensus_deviation | t=0.5": {
+            "strategy": "selective_residual",
+            "descriptor": "consensus_deviation",
+            "threshold": 0.5,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 54.018303161091794
+        },
+        "Hard Switch | consensus_deviation | t=1.0": {
+            "strategy": "hard_switch",
+            "descriptor": "consensus_deviation",
+            "threshold": 1.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 35.603245014586584
+        },
+        "Soft Blend | consensus_deviation | t=1.0": {
+            "strategy": "soft_blend",
+            "descriptor": "consensus_deviation",
+            "threshold": 1.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.5321593759372215
+        },
+        "Selective Residual | consensus_deviation | t=1.0": {
+            "strategy": "selective_residual",
+            "descriptor": "consensus_deviation",
+            "threshold": 1.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 35.603245014586584
+        },
+        "Hard Switch | consensus_deviation | t=2.0": {
+            "strategy": "hard_switch",
+            "descriptor": "consensus_deviation",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 12.56843703792511
+        },
+        "Soft Blend | consensus_deviation | t=2.0": {
+            "strategy": "soft_blend",
+            "descriptor": "consensus_deviation",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.3804757871976851
+        },
+        "Selective Residual | consensus_deviation | t=2.0": {
+            "strategy": "selective_residual",
+            "descriptor": "consensus_deviation",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 12.56843703792511
+        },
+        "Hard Switch | consensus_deviation | t=5.0": {
+            "strategy": "hard_switch",
+            "descriptor": "consensus_deviation",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 3.280981497022739
+        },
+        "Soft Blend | consensus_deviation | t=5.0": {
+            "strategy": "soft_blend",
+            "descriptor": "consensus_deviation",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.18967688267290692
+        },
+        "Selective Residual | consensus_deviation | t=5.0": {
+            "strategy": "selective_residual",
+            "descriptor": "consensus_deviation",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 3.280981497022739
+        },
+        "Hard Switch | rf_disagreement | t=1.0": {
+            "strategy": "hard_switch",
+            "descriptor": "rf_disagreement",
+            "threshold": 1.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 30.97550253766535
+        },
+        "Soft Blend | rf_disagreement | t=1.0": {
+            "strategy": "soft_blend",
+            "descriptor": "rf_disagreement",
+            "threshold": 1.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.621594381281778
+        },
+        "Selective Residual | rf_disagreement | t=1.0": {
+            "strategy": "selective_residual",
+            "descriptor": "rf_disagreement",
+            "threshold": 1.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 30.97550253766535
+        },
+        "Hard Switch | rf_disagreement | t=2.0": {
+            "strategy": "hard_switch",
+            "descriptor": "rf_disagreement",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 7.920712944091436
+        },
+        "Soft Blend | rf_disagreement | t=2.0": {
+            "strategy": "soft_blend",
+            "descriptor": "rf_disagreement",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.39131444859778725
+        },
+        "Selective Residual | rf_disagreement | t=2.0": {
+            "strategy": "selective_residual",
+            "descriptor": "rf_disagreement",
+            "threshold": 2.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 7.920712944091436
+        },
+        "Hard Switch | rf_disagreement | t=5.0": {
+            "strategy": "hard_switch",
+            "descriptor": "rf_disagreement",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 2.054110218598889
+        },
+        "Soft Blend | rf_disagreement | t=5.0": {
+            "strategy": "soft_blend",
+            "descriptor": "rf_disagreement",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.17743071362983168
+        },
+        "Selective Residual | rf_disagreement | t=5.0": {
+            "strategy": "selective_residual",
+            "descriptor": "rf_disagreement",
+            "threshold": 5.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 2.054110218598889
+        },
+        "Hard Switch | rf_disagreement | t=10.0": {
+            "strategy": "hard_switch",
+            "descriptor": "rf_disagreement",
+            "threshold": 10.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 0.9671102585621227
+        },
+        "Soft Blend | rf_disagreement | t=10.0": {
+            "strategy": "soft_blend",
+            "descriptor": "rf_disagreement",
+            "threshold": 10.0,
+            "fallback": "Direct RF",
+            "mean_rf_weight": 0.09580277586281802
+        },
+        "Selective Residual | rf_disagreement | t=10.0": {
+            "strategy": "selective_residual",
+            "descriptor": "rf_disagreement",
+            "threshold": 10.0,
+            "fallback": "Direct RF",
+            "rf_usage_percentage": 0.9671102585621227
+        }
+    },
+    "evaluated_strategies": 42,
+    "evaluated_reference_models": 3,
+    "additional_model_fits": 0,
+    "direct_rf_macro_mae": 1.701186816437022,
+    "best_selective_strategy": {
+        "model": "Fixed Blend | RF + Residual RF | w=0.75",
+        "configuration": {
+            "strategy": "fixed_blend",
+            "first_model": "Direct RF",
+            "second_model": "Residual RF",
+            "rf_weight": 0.75
+        },
+        "subject_balanced_mae": 1.7210902559802121,
+        "improvement_over_direct_rf_percentage": -1.1699737707159041
+    },
+    "best_overall_model": {
+        "model": "Direct RF",
+        "subject_balanced_mae": 1.701186816437022
+    },
+    "oracle": {
+        "candidate_models": [
+            "Acoustic Median 3",
+            "Direct RF",
+            "Residual RF"
+        ],
+        "subject_balanced_mae": 1.288039705775594,
+        "potential_improvement_percentage": 24.2858166234045,
+        "deployable": false,
+        "uses_reference_annotations": true
+    },
+    "development_selection_exploratory": true,
+    "selective_correction_completed": true,
+    "supervised_ensembles_completed": false,
+    "final_model_selection_completed": false,
+    "test_set_used": false
+}

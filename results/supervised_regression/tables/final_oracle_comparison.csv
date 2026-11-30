@@ -1,0 +1,3 @@
+target,model,mae,subject_balanced_mae,rmse,r2,worst_subject_mae,deployable,uses_reference_annotations
+cadence,Oracle - non-deployable,1.1150844555088404,1.288039705775594,2.370832538784125,0.9666916357578721,7.463049822138647,False,True
+gct,Oracle - non-deployable,21.643284296571448,20.3586551876788,30.255137982802896,0.6113779577813221,73.13205886569922,False,True

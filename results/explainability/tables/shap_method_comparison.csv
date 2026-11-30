@@ -1,0 +1,4 @@
+component,reference_method,feature_rank_spearman,top_n,top_feature_overlap
+cadence_rf,MDI,0.9526364477335799,20,18
+gct_rf,MDI,0.9750888862159455,20,17
+gct_ridge,Ridge coefficient,0.9925542272287705,20,16

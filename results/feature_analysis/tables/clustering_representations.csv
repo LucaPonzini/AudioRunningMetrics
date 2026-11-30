@@ -1,0 +1,4 @@
+configuration,original_features,pca_components,retained_variance_percentage,n_windows
+full,770,114,90.01478044614737,25023
+reduced,767,112,90.03299697156969,25023
+deduplicated,759,112,90.04065756401741,25023

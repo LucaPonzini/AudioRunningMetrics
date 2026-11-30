@@ -1,0 +1,9 @@
+family,original_features,retained_features,removed_features,retention_percentage
+temporal,26,26,0,100.0
+spectral,152,152,0,100.0
+logmel,256,256,0,100.0
+mfcc,80,80,0,100.0
+delta_mfcc,80,80,0,100.0
+delta2_mfcc,80,80,0,100.0
+rhythmic,50,46,4,92.0
+impact,51,50,1,98.03921568627452

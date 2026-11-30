@@ -1,0 +1,3 @@
+target,approach,model,feature_set,experiment_id,mae,subject_balanced_mae,rmse,r2,worst_subject_mae,improvement_over_baseline_percentage,selected,deployable
+cadence,Best feature ablation,Random Forest,ablation_only_rhythmic,1b97c4f245b92fbeb765e14656c3786a9891b53c00de8b01604e0502cc72c43d,1.4451675241629658,1.684471591260739,2.810691348182707,0.953185772575367,8.029134412776399,20.99196786193167,True,True
+gct,Best weighted ensemble,Weighted | Ridge=0.3 | RF=0.5 | SVR=0.2,extended,,31.44707003854152,29.83963206445335,39.59528364481904,0.33439577403672904,96.03182275735682,17.627701880796188,True,True

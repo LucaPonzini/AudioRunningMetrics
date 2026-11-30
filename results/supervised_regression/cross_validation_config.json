@@ -1,0 +1,213 @@
+{
+    "protocol_version": "1.0.0",
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cross_validation_method": "GroupKFold",
+    "n_splits": 5,
+    "group_column": "subject_id",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "random_state": 42,
+    "group_kfold_shuffle": false,
+    "fold_subject_assignments": [
+        {
+            "subject_id": "P01",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P02",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P03",
+            "validation_fold": 1
+        },
+        {
+            "subject_id": "P06",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P07",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P08",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P09",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P10",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P11",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P12",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P13",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P15",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P16",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P17",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P18",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P19",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P20",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P21",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P22",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P23",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P25",
+            "validation_fold": 1
+        },
+        {
+            "subject_id": "P26",
+            "validation_fold": 1
+        },
+        {
+            "subject_id": "P27",
+            "validation_fold": 1
+        },
+        {
+            "subject_id": "P28",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P29",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P30",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P31",
+            "validation_fold": 1
+        },
+        {
+            "subject_id": "P34",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P35",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P36",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P38",
+            "validation_fold": 1
+        },
+        {
+            "subject_id": "P40",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P41",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P42",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P43",
+            "validation_fold": 1
+        },
+        {
+            "subject_id": "P44",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P45",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P47",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P48",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P49",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P50",
+            "validation_fold": 3
+        },
+        {
+            "subject_id": "P52",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P54",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P55",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P56",
+            "validation_fold": 2
+        },
+        {
+            "subject_id": "P58",
+            "validation_fold": 5
+        },
+        {
+            "subject_id": "P59",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P60",
+            "validation_fold": 4
+        },
+        {
+            "subject_id": "P61",
+            "validation_fold": 3
+        }
+    ],
+    "window_assignment_hash": "be995957facdb06fe79c1136367d67c0e53003e83c4d5d5e313246fe0c390a93",
+    "test_set_used": false,
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8"
+}

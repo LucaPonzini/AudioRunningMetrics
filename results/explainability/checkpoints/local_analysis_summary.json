@@ -1,0 +1,19 @@
+{
+    "selection_subset": "held_out",
+    "selection_windows": 2350,
+    "case_types": [
+        "best",
+        "typical",
+        "worst"
+    ],
+    "explained_cases": 6,
+    "attribution_records": 159,
+    "gct_component_records": 9,
+    "worst_windows_analyzed": 20,
+    "gct_coalitions": 128,
+    "gct_background_windows": 8,
+    "additivity_verified": true,
+    "additional_model_fitting": false,
+    "used_for_model_selection": false,
+    "execution_time_s": 16.209425958000793
+}

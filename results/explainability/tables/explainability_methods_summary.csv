@@ -1,0 +1,7 @@
+method,scope,models,granularity,reference,uses_held_out_data,uses_target_values,explains_complete_gct_ensemble,additional_model_fitting
+Mean Decrease in Impurity,Global,Cadence RF; GCT RF,Feature and family,Fitted tree structure,False,False,False,False
+Standardized Ridge coefficients,Global,GCT Ridge,Feature and family,Fitted standardized coefficients,False,False,False,False
+Grouped permutation importance,Global,Cadence RF; GCT ensemble,Feature group,2350 held-out windows; 5 repetitions,True,True,True,False
+TreeSHAP,Global and local,Cadence RF; GCT RF,Feature and aggregated family,Tree-path-dependent training distribution,True,False,False,False
+Analytical interventional Linear SHAP,Global,GCT Ridge,Feature and aggregated family,100 development background windows,True,False,False,False
+Exact interventional grouped Shapley,Global and local,GCT ensemble,Seven acoustic feature families,8 development background windows,True,False,True,False

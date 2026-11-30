@@ -1,0 +1,3 @@
+target,retained_features,top_1_importance_percentage,top_5_importance_percentage,top_10_importance_percentage,top_20_importance_percentage,features_for_50_percent,features_for_90_percent,zero_importance_features
+cadence,46,24.66660822728521,79.75653458598556,94.11380534489838,98.4203144126817,3,8,1
+gct,781,1.7965177151439442,6.747312780406073,11.898239385238227,19.665777041509486,94,362,4

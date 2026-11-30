@@ -1,0 +1,5 @@
+target,component,feature_set,features,weight,standardize,pca_components
+cadence,Random Forest,ablation_only_rhythmic,50,1.0,False,
+gct,Ridge,extended,786,0.3,True,
+gct,Random Forest,extended,786,0.5,False,
+gct,SVR,extended,786,0.2,True,

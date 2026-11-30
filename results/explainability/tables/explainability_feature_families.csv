@@ -1,0 +1,8 @@
+family,n_features,cadence_features,gct_features
+temporal,26,0,26
+spectral,152,0,152
+logmel,256,0,256
+cepstral,240,0,240
+rhythmic,50,50,50
+impact,51,0,51
+agreement,11,0,11

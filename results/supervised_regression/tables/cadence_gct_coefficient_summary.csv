@@ -1,0 +1,3 @@
+model,mean_coefficient,std_coefficient,minimum_coefficient,maximum_coefficient,mean_intercept,negative_coefficient_folds
+GCT Cadence-Only Linear,-1.1959104496510213,0.305272549751259,-1.501217385910854,-0.6873714952604668,479.59092592374617,5
+GCT Cadence-Only Subject-Balanced Linear,-0.9465321515238798,0.23269463109940935,-1.2342404070211495,-0.6543938116014427,446.23540950542673,5

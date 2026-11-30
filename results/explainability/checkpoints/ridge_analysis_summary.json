@@ -1,0 +1,12 @@
+{
+    "component": "gct_ridge",
+    "alpha": 10.0,
+    "intercept": 274.27128729802854,
+    "retained_features": 781,
+    "positive_coefficients": 387,
+    "negative_coefficients": 394,
+    "zero_coefficients": 0,
+    "family_rank_spearman_correlation": 0.8928571428571429,
+    "prediction_equation_verified": true,
+    "additional_model_fitting": false
+}

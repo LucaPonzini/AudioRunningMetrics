@@ -1,0 +1,19 @@
+[
+    "Feature importance and Shapley attributions describe predictive associations, not causal biomechanical mechanisms.",
+    "Correlated and redundant acoustic descriptors may share, redistribute or cancel attribution.",
+    "Impurity-based importance can be affected by feature cardinality and training distributions.",
+    "Standardized Ridge coefficient magnitudes do not directly measure predictive reliance.",
+    "Grouped permutation and interventional Shapley methods can generate unrealistic cross-family feature combinations.",
+    "Permutation variability across five repetitions does not constitute a population-level confidence interval.",
+    "TreeSHAP and Linear SHAP use different reference distributions, limiting direct comparison between model components.",
+    "Global feature-level SHAP explanations are based on 200 held-out windows.",
+    "Exact grouped Shapley values are exact for the specified seven-player coalition game and finite background, not for the complete population distribution.",
+    "Grouped ensemble Shapley explanations use 24 held-out windows and only eight development background observations.",
+    "Perfect agreement between two family rankings does not establish statistical independence or robustness to alternative backgrounds.",
+    "Local best, typical and worst predictions are descriptively selected using observed held-out prediction errors.",
+    "Local attribution explains predictions relative to a reference value, rather than directly explaining prediction errors.",
+    "Failure concentration within particular subjects and sessions cannot establish whether the cause is biomechanical, acoustic or related to reference annotations.",
+    "Ground contact time is inferred indirectly from acoustic information rather than measured directly from physical contact.",
+    "The held-out evaluation contains only 12 independent subjects, limiting population-level generalization.",
+    "The YOLO-derived reference annotations may contain measurement uncertainty."
+]

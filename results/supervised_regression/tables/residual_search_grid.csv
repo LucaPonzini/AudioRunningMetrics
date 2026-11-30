@@ -1,0 +1,13 @@
+model_name,target,feature_set,residual_reference,profile,standardize,subject_weighted,estimator_parameters
+Residual Ridge,cadence,rhythm_agreement,rms_modulation,Alpha 0.1,True,False,"{'alpha': 0.1, 'solver': 'cholesky', 'fit_intercept': True}"
+Residual Ridge,cadence,rhythm_agreement,rms_modulation,Alpha 10.0,True,False,"{'alpha': 10.0, 'solver': 'cholesky', 'fit_intercept': True}"
+Residual Ridge,cadence,rhythm_agreement,rms_modulation,Alpha 100.0,True,False,"{'alpha': 100.0, 'solver': 'cholesky', 'fit_intercept': True}"
+Residual Random Forest,cadence,rhythm_agreement,rms_modulation,Conservative,False,False,"{'n_estimators': 100, 'max_depth': 10, 'min_samples_leaf': 20, 'max_features': 'sqrt', 'criterion': 'squared_error', 'bootstrap': True, 'random_state': 42, 'n_jobs': 4}"
+Residual Random Forest,cadence,rhythm_agreement,rms_modulation,Flexible,False,False,"{'n_estimators': 100, 'max_depth': 20, 'min_samples_leaf': 5, 'max_features': 'sqrt', 'criterion': 'squared_error', 'bootstrap': True, 'random_state': 42, 'n_jobs': 4}"
+Residual Random Forest,cadence,rhythm_agreement,rms_modulation,Best direct configuration,False,False,"{'n_estimators': 300, 'max_depth': 10, 'min_samples_leaf': 2, 'max_features': 0.3, 'criterion': 'squared_error', 'bootstrap': True, 'random_state': 42, 'n_jobs': 4}"
+Residual Ridge,cadence,rhythm_agreement,median_three,Alpha 0.1,True,False,"{'alpha': 0.1, 'solver': 'cholesky', 'fit_intercept': True}"
+Residual Ridge,cadence,rhythm_agreement,median_three,Alpha 10.0,True,False,"{'alpha': 10.0, 'solver': 'cholesky', 'fit_intercept': True}"
+Residual Ridge,cadence,rhythm_agreement,median_three,Alpha 100.0,True,False,"{'alpha': 100.0, 'solver': 'cholesky', 'fit_intercept': True}"
+Residual Random Forest,cadence,rhythm_agreement,median_three,Conservative,False,False,"{'n_estimators': 100, 'max_depth': 10, 'min_samples_leaf': 20, 'max_features': 'sqrt', 'criterion': 'squared_error', 'bootstrap': True, 'random_state': 42, 'n_jobs': 4}"
+Residual Random Forest,cadence,rhythm_agreement,median_three,Flexible,False,False,"{'n_estimators': 100, 'max_depth': 20, 'min_samples_leaf': 5, 'max_features': 'sqrt', 'criterion': 'squared_error', 'bootstrap': True, 'random_state': 42, 'n_jobs': 4}"
+Residual Random Forest,cadence,rhythm_agreement,median_three,Best direct configuration,False,False,"{'n_estimators': 300, 'max_depth': 10, 'min_samples_leaf': 2, 'max_features': 0.3, 'criterion': 'squared_error', 'bootstrap': True, 'random_state': 42, 'n_jobs': 4}"

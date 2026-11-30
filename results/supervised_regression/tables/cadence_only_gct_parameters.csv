@@ -1,0 +1,11 @@
+model,target,fold,intercept,cadence_coefficient,subject_weighted_training,training_windows,training_subjects,training_fallback_windows,validation_fallback_windows
+GCT Cadence-Only Linear,gct,1,488.81823368576465,-1.2116519187077042,False,20019,42,0,0
+GCT Cadence-Only Linear,gct,2,485.653528880828,-1.2501780202183883,False,20040,39,0,0
+GCT Cadence-Only Linear,gct,3,528.6344504872686,-1.501217385910854,False,19997,39,0,0
+GCT Cadence-Only Linear,gct,4,503.1062025856646,-1.3291334281576925,False,19995,38,0,0
+GCT Cadence-Only Linear,gct,5,391.74221397920525,-0.6873714952604668,False,20041,38,0,0
+GCT Cadence-Only Subject-Balanced Linear,gct,1,469.3416303058317,-1.0810429821112173,True,20019,42,0,0
+GCT Cadence-Only Subject-Balanced Linear,gct,2,416.05816047435087,-0.7768193092121217,True,20040,39,0,0
+GCT Cadence-Only Subject-Balanced Linear,gct,3,494.31125112597744,-1.2342404070211495,True,19997,39,0,0
+GCT Cadence-Only Subject-Balanced Linear,gct,4,454.66090116896794,-0.9861642476734676,True,19995,38,0,0
+GCT Cadence-Only Subject-Balanced Linear,gct,5,396.80510445200605,-0.6543938116014427,True,20041,38,0,0

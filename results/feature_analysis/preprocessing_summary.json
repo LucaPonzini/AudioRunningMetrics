@@ -1,0 +1,16 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "development_samples": 25023,
+    "development_subjects": 49,
+    "original_features": 775,
+    "removed_constant_features": 5,
+    "retained_features": 770,
+    "variance_threshold": 0.0,
+    "standardization": "StandardScaler",
+    "maximum_mean_error": 8.619763931876115e-15,
+    "maximum_std_error": 2.220446049250313e-16,
+    "pipeline_equivalence": true,
+    "test_set_used_for_fitting": false,
+    "targets_used_for_preprocessing": false
+}

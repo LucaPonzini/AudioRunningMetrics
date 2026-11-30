@@ -1,0 +1,46 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "protocol_version": "1.0.0",
+    "primary_metric": "subject_balanced_mae",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "alpha_values": [
+        0.1,
+        1.0,
+        10.0,
+        100.0,
+        1000.0,
+        10000.0
+    ],
+    "evaluated_configurations": 72,
+    "cross_validation_fits": 360,
+    "best_models": {
+        "cadence": {
+            "experiment_id": "ea63c814115df0da1047f5c2250b705261ab22098bfa862504c3ff2606159887",
+            "feature_set": "rhythm_agreement",
+            "alpha": 0.1,
+            "subject_weighted": false,
+            "subject_balanced_mae": 2.4111576629871987,
+            "mae": 2.0596214836728217,
+            "rmse": 3.9048686755160564,
+            "r2": 0.9096424571456154,
+            "macro_mae_improvement_percentage": -13.092332999609923
+        },
+        "gct": {
+            "experiment_id": "cd61f6835ad1808d697b3e2d5f45c0a97a6d29baafd6336f9ef4cdbdf43d92be",
+            "feature_set": "extended",
+            "alpha": 10.0,
+            "subject_weighted": false,
+            "subject_balanced_mae": 32.94585990234889,
+            "mae": 33.134882619684774,
+            "rmse": 42.08721445393963,
+            "r2": 0.24797977707333607,
+            "macro_mae_improvement_percentage": 9.05296057913969
+        }
+    },
+    "ridge_evaluation_completed": true,
+    "final_model_selection_completed": false,
+    "test_set_used": false
+}

@@ -1,0 +1,50 @@
+{
+    "completed": true,
+    "config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "export_timestamp_utc": "2026-11-25T15:52:36.720863+00:00",
+    "dataset_rows": 27373,
+    "dataset_columns": 791,
+    "processed_sessions": 363,
+    "files": [
+        {
+            "path": "data/processed/features/soundtrack_features.parquet",
+            "size_bytes": 174627930
+        },
+        {
+            "path": "data/processed/features/feature_schema.json",
+            "size_bytes": 75925
+        },
+        {
+            "path": "data/processed/features/extraction_config.json",
+            "size_bytes": 230070
+        },
+        {
+            "path": "data/processed/logs/window_audit.parquet",
+            "size_bytes": 246558
+        },
+        {
+            "path": "data/processed/logs/session_summary.csv",
+            "size_bytes": 29162
+        },
+        {
+            "path": "data/processed/logs/extraction_errors.csv",
+            "size_bytes": 57
+        },
+        {
+            "path": "data/processed/logs/target_statistics.csv",
+            "size_bytes": 395
+        },
+        {
+            "path": "data/processed/logs/subject_statistics.csv",
+            "size_bytes": 7453
+        },
+        {
+            "path": "data/processed/logs/feature_family_statistics.csv",
+            "size_bytes": 203
+        },
+        {
+            "path": "data/processed/logs/dataset_quality_summary.csv",
+            "size_bytes": 437
+        }
+    ]
+}

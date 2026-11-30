@@ -1,0 +1,13 @@
+target,kernel,gamma,subject_weighted,feature_set,pca_components,C,epsilon,input_features,representation,cross_validation_fits
+cadence,rbf,scale,False,rhythm_agreement,,10.0,0.5,61,Standardized features,5
+cadence,rbf,scale,False,rhythm_agreement,,10.0,1.0,61,Standardized features,5
+cadence,rbf,scale,False,rhythm_agreement,,100.0,0.5,61,Standardized features,5
+cadence,rbf,scale,False,rhythm_agreement,,100.0,1.0,61,Standardized features,5
+gct,rbf,scale,False,extended,,50.0,5.0,786,Standardized features,5
+gct,rbf,scale,False,extended,,50.0,10.0,786,Standardized features,5
+gct,rbf,scale,False,extended,,500.0,5.0,786,Standardized features,5
+gct,rbf,scale,False,extended,,500.0,10.0,786,Standardized features,5
+gct,rbf,scale,False,extended,0.9,50.0,5.0,786,PCA 90%,5
+gct,rbf,scale,False,extended,0.9,50.0,10.0,786,PCA 90%,5
+gct,rbf,scale,False,extended,0.9,500.0,5.0,786,PCA 90%,5
+gct,rbf,scale,False,extended,0.9,500.0,10.0,786,PCA 90%,5

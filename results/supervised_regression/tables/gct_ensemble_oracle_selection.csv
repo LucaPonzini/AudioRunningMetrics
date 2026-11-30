@@ -1,0 +1,4 @@
+model,selected_windows,selection_percentage
+Ridge,9895,39.54361986971986
+Random Forest,7905,31.590936338568515
+SVR,7223,28.865443791711627

@@ -1,0 +1,76 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "protocol_version": "1.0.0",
+    "primary_metric": "subject_balanced_mae",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "initial_profiles": {
+        "conservative": {
+            "max_depth": 10,
+            "min_samples_leaf": 20,
+            "max_features": "sqrt"
+        },
+        "flexible": {
+            "max_depth": 20,
+            "min_samples_leaf": 5,
+            "max_features": "sqrt"
+        }
+    },
+    "target_feature_sets": {
+        "cadence": [
+            "rhythm_agreement"
+        ],
+        "gct": [
+            "rhythm_agreement",
+            "extended"
+        ]
+    },
+    "n_estimators": 100,
+    "n_jobs": 4,
+    "evaluated_configurations": 6,
+    "cross_validation_fits": 30,
+    "total_trees": 3000,
+    "total_fit_time_s": 82.09717829099282,
+    "current_execution_time_s": 0.43277841700000863,
+    "checkpoint_size_mb": 1.0625553131103516,
+    "best_initial_models": {
+        "cadence": {
+            "experiment_id": "d8208bc4ce69b2a7b85d1a75a0284f6ec218d2852952e7b24c7d2855f954f1a3",
+            "feature_set": "rhythm_agreement",
+            "profile": "flexible",
+            "n_estimators": 100,
+            "max_depth": 20,
+            "min_samples_leaf": 5,
+            "max_features": "sqrt",
+            "subject_weighted": false,
+            "mae": 1.4958094182289619,
+            "subject_balanced_mae": 1.728861094384944,
+            "rmse": 2.9302699926062052,
+            "r2": 0.9491176896689077,
+            "worst_subject_mae": 8.010525445077894,
+            "macro_mae_improvement_percentage": 18.90993376433958
+        },
+        "gct": {
+            "experiment_id": "c09d78ed6cb73690feb9cbe8ef4554883fad9747aaa6ebbc70be18c0e22e79f7",
+            "feature_set": "extended",
+            "profile": "flexible",
+            "n_estimators": 100,
+            "max_depth": 20,
+            "min_samples_leaf": 5,
+            "max_features": "sqrt",
+            "subject_weighted": false,
+            "mae": 33.533479885303116,
+            "subject_balanced_mae": 31.4670261288422,
+            "rmse": 42.124534908904934,
+            "r2": 0.246645491554772,
+            "worst_subject_mae": 111.22703324689608,
+            "macro_mae_improvement_percentage": 13.135280903898428
+        }
+    },
+    "initial_random_forest_evaluation_completed": true,
+    "random_forest_hyperparameter_search_completed": false,
+    "final_model_selection_completed": false,
+    "test_set_used": false
+}

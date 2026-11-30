@@ -1,0 +1,71 @@
+model,target,fold,constant_prediction,training_windows,training_subjects,fallback_prediction,native_valid_windows,fallback_windows
+Dummy Mean,cadence,1,170.64392140856827,20019.0,42.0,,,
+Dummy Mean,cadence,2,172.47568757185863,20040.0,39.0,,,
+Dummy Mean,cadence,3,171.3844621306342,19997.0,39.0,,,
+Dummy Mean,cadence,4,173.27168963996283,19995.0,38.0,,,
+Dummy Mean,cadence,5,172.62960545881117,20041.0,38.0,,,
+Dummy Median,cadence,1,171.34285714285215,20019.0,42.0,,,
+Dummy Median,cadence,2,171.3428571428591,20040.0,39.0,,,
+Dummy Median,cadence,3,171.34285714285562,19997.0,39.0,,,
+Dummy Median,cadence,4,171.34285714286256,19995.0,38.0,,,
+Dummy Median,cadence,5,171.3428571428569,20041.0,38.0,,,
+Dummy Subject-Balanced Median,cadence,1,167.35813953488332,20019.0,42.0,,,
+Dummy Subject-Balanced Median,cadence,2,167.35813953488417,20040.0,39.0,,,
+Dummy Subject-Balanced Median,cadence,3,167.35813953488662,19997.0,39.0,,,
+Dummy Subject-Balanced Median,cadence,4,167.35813953488994,19995.0,38.0,,,
+Dummy Subject-Balanced Median,cadence,5,167.35813953488994,20041.0,38.0,,,
+Dummy Mean,gct,1,282.2414078901846,20019.0,42.0,,,
+Dummy Mean,gct,2,270.58746010720864,20040.0,39.0,,,
+Dummy Mean,gct,3,271.9086595924772,19997.0,39.0,,,
+Dummy Mean,gct,4,273.22144294840706,19995.0,38.0,,,
+Dummy Mean,gct,5,273.3984344847087,20041.0,38.0,,,
+Dummy Median,gct,1,283.4750708687679,20019.0,42.0,,,
+Dummy Median,gct,2,266.8000667000569,20040.0,39.0,,,
+Dummy Median,gct,3,266.8000667000569,19997.0,39.0,,,
+Dummy Median,gct,4,275.1375687844302,19995.0,38.0,,,
+Dummy Median,gct,5,283.4750708686897,20041.0,38.0,,,
+Dummy Subject-Balanced Median,gct,1,283.475070868775,20019.0,42.0,,,
+Dummy Subject-Balanced Median,gct,2,283.4750708687679,20040.0,39.0,,,
+Dummy Subject-Balanced Median,gct,3,283.4750708687714,19997.0,39.0,,,
+Dummy Subject-Balanced Median,gct,4,283.475070868775,19995.0,38.0,,,
+Dummy Subject-Balanced Median,gct,5,283.47507086876965,20041.0,38.0,,,
+RMS Autocorrelation,cadence,1,,,,167.35813953488332,4998.0,6.0
+RMS Autocorrelation,cadence,2,,,,167.35813953488417,4976.0,7.0
+RMS Autocorrelation,cadence,3,,,,167.35813953488662,5024.0,2.0
+RMS Autocorrelation,cadence,4,,,,167.35813953488994,5021.0,7.0
+RMS Autocorrelation,cadence,5,,,,167.35813953488994,4975.0,7.0
+Onset Autocorrelation,cadence,1,,,,167.35813953488332,5004.0,0.0
+Onset Autocorrelation,cadence,2,,,,167.35813953488417,4983.0,0.0
+Onset Autocorrelation,cadence,3,,,,167.35813953488662,5026.0,0.0
+Onset Autocorrelation,cadence,4,,,,167.35813953488994,5028.0,0.0
+Onset Autocorrelation,cadence,5,,,,167.35813953488994,4982.0,0.0
+RMS Peak Count,cadence,1,,,,167.35813953488332,5003.0,1.0
+RMS Peak Count,cadence,2,,,,167.35813953488417,4983.0,0.0
+RMS Peak Count,cadence,3,,,,167.35813953488662,5026.0,0.0
+RMS Peak Count,cadence,4,,,,167.35813953488994,5028.0,0.0
+RMS Peak Count,cadence,5,,,,167.35813953488994,4980.0,2.0
+Onset Peak Count,cadence,1,,,,167.35813953488332,5004.0,0.0
+Onset Peak Count,cadence,2,,,,167.35813953488417,4983.0,0.0
+Onset Peak Count,cadence,3,,,,167.35813953488662,5026.0,0.0
+Onset Peak Count,cadence,4,,,,167.35813953488994,5028.0,0.0
+Onset Peak Count,cadence,5,,,,167.35813953488994,4982.0,0.0
+RMS IOI,cadence,1,,,,167.35813953488332,5003.0,1.0
+RMS IOI,cadence,2,,,,167.35813953488417,4983.0,0.0
+RMS IOI,cadence,3,,,,167.35813953488662,5026.0,0.0
+RMS IOI,cadence,4,,,,167.35813953488994,5028.0,0.0
+RMS IOI,cadence,5,,,,167.35813953488994,4982.0,0.0
+Onset IOI,cadence,1,,,,167.35813953488332,5004.0,0.0
+Onset IOI,cadence,2,,,,167.35813953488417,4983.0,0.0
+Onset IOI,cadence,3,,,,167.35813953488662,5026.0,0.0
+Onset IOI,cadence,4,,,,167.35813953488994,5028.0,0.0
+Onset IOI,cadence,5,,,,167.35813953488994,4982.0,0.0
+RMS Modulation,cadence,1,,,,167.35813953488332,5004.0,0.0
+RMS Modulation,cadence,2,,,,167.35813953488417,4983.0,0.0
+RMS Modulation,cadence,3,,,,167.35813953488662,5026.0,0.0
+RMS Modulation,cadence,4,,,,167.35813953488994,5028.0,0.0
+RMS Modulation,cadence,5,,,,167.35813953488994,4982.0,0.0
+Onset Modulation,cadence,1,,,,167.35813953488332,5004.0,0.0
+Onset Modulation,cadence,2,,,,167.35813953488417,4983.0,0.0
+Onset Modulation,cadence,3,,,,167.35813953488662,5026.0,0.0
+Onset Modulation,cadence,4,,,,167.35813953488994,5028.0,0.0
+Onset Modulation,cadence,5,,,,167.35813953488994,4982.0,0.0

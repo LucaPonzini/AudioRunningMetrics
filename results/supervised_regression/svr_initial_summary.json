@@ -1,0 +1,116 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "protocol_version": "1.0.0",
+    "primary_metric": "subject_balanced_mae",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "target_parameters": {
+        "cadence": {
+            "C": [
+                10.0,
+                100.0
+            ],
+            "epsilon": [
+                0.5,
+                1.0
+            ]
+        },
+        "gct": {
+            "C": [
+                50.0,
+                500.0
+            ],
+            "epsilon": [
+                5.0,
+                10.0
+            ]
+        }
+    },
+    "feature_configurations": {
+        "cadence": [
+            {
+                "feature_set": "rhythm_agreement",
+                "pca_components": null
+            }
+        ],
+        "gct": [
+            {
+                "feature_set": "extended",
+                "pca_components": null
+            },
+            {
+                "feature_set": "extended",
+                "pca_components": 0.9
+            }
+        ]
+    },
+    "kernel_cache_size_mb": 512,
+    "evaluated_configurations": 12,
+    "cross_validation_fits": 60,
+    "total_fit_time_s": 5331.21307083,
+    "total_prediction_time_s": 462.37510496199684,
+    "current_execution_time_s": 4391.948693165999,
+    "checkpoint_size_mb": 2.138272285461426,
+    "best_initial_models": {
+        "cadence": {
+            "experiment_id": "5d23c2f4a854eb438a58231a5efe124f8683bfd88b5c8e5a7361eb2b7f3dd53f",
+            "feature_set": "rhythm_agreement",
+            "representation": "Standardized features",
+            "pca_components": null,
+            "estimator_parameters": {
+                "C": 10.0,
+                "cache_size": 512,
+                "coef0": 0.0,
+                "degree": 3,
+                "epsilon": 0.5,
+                "gamma": "scale",
+                "kernel": "rbf",
+                "max_iter": -1,
+                "shrinking": true,
+                "tol": 0.001,
+                "verbose": false
+            },
+            "subject_weighted": false,
+            "mae": 1.7564833651947926,
+            "subject_balanced_mae": 2.0306669627070293,
+            "rmse": 3.2172848909343097,
+            "r2": 0.9386618623472797,
+            "worst_subject_mae": 8.498496079160594,
+            "improvement_over_baseline_percentage": 4.754107173045085,
+            "improvement_over_rf_percentage": -19.36766397943719
+        },
+        "gct": {
+            "experiment_id": "2eb364923e44a8129e77f08b8d992e8950e1219cbcb73b783b3a82465d4660a3",
+            "feature_set": "extended",
+            "representation": "Standardized features",
+            "pca_components": null,
+            "estimator_parameters": {
+                "C": 50.0,
+                "cache_size": 512,
+                "coef0": 0.0,
+                "degree": 3,
+                "epsilon": 10.0,
+                "gamma": "scale",
+                "kernel": "rbf",
+                "max_iter": -1,
+                "shrinking": true,
+                "tol": 0.001,
+                "verbose": false
+            },
+            "subject_weighted": false,
+            "mae": 32.898425448783875,
+            "subject_balanced_mae": 31.63219398263276,
+            "rmse": 41.093257789363726,
+            "r2": 0.28308065552931583,
+            "worst_subject_mae": 73.69107089004102,
+            "improvement_over_baseline_percentage": 12.679335077798504,
+            "improvement_over_rf_percentage": -1.0415091411801303
+        }
+    },
+    "initial_svr_evaluation_completed": true,
+    "svr_hyperparameter_search_completed": false,
+    "final_model_selection_completed": false,
+    "test_set_used": false
+}

@@ -1,0 +1,8 @@
+family,rf_shap_rank,ridge_shap_rank,rf_family_rank,ridge_family_rank,permutation_rank,ensemble_grouped_shap_rank,ensemble_grouped_shap_importance
+spectral,3,2,2,2,1,1,22.830450817948307
+cepstral,4,3,4,3,2,2,12.525542426748679
+temporal,5,4,5,4,3,3,12.467091185804051
+logmel,1,1,1,1,4,4,10.182195719942486
+rhythmic,2,5,3,5,5,5,6.344584053675962
+impact,7,6,6,6,6,6,3.4069110247521794
+agreement,6,7,7,7,7,7,1.8296969577055098

@@ -1,0 +1,6 @@
+target,model,fitted_on_development,constant_prediction,fallback_value,input_estimator,subject_weighted,coefficient,intercept,fit_time_s
+cadence,Subject-Balanced Median,True,167.35813953488497,,,,,,
+gct,Subject-Balanced Median,True,283.475070868775,,,,,,
+cadence,RMS Modulation,False,,167.35813953488497,,,,,
+cadence,Ensemble Three-Estimator Median,False,,167.35813953488497,,,,,
+gct,GCT Cadence-Only Subject-Balanced Linear,True,,,RMS Modulation,True,-0.9451639207497878,446.0771765870761,0.0028292919996601995

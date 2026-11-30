@@ -1,0 +1,17 @@
+{
+    "method": "Exact interventional grouped Shapley",
+    "component": "final_gct_ensemble",
+    "model_manifest_hash": "defdf28aad6a312d78d946ee4fc493e7bc73a8ad16ada0f50bdaab528c4baec2",
+    "evaluation_manifest_hash": "5f36794ba3d65072ad2b52585cf7875a3f5d0712893c0487603bcb20a5bf56fc",
+    "n_families": 7,
+    "n_coalitions": 128,
+    "background_windows": 8,
+    "background_subjects": 8,
+    "explanation_windows": 24,
+    "explanation_subjects": 12,
+    "maximum_reconstruction_error": 5.684341886080802e-14,
+    "permutation_rank_spearman": 1.0,
+    "additional_model_fitting": false,
+    "additivity_verified": true,
+    "execution_time_s": 73.09435725000003
+}

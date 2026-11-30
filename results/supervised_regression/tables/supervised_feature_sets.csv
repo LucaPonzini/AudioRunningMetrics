@@ -1,0 +1,4 @@
+feature_set,windows,features,missing_values,features_with_missing_values,constant_features,memory_mb
+original,25023,775,0,0,5,147.95563888549805
+extended,25023,786,30,2,5,150.0556526184082
+rhythm_agreement,25023,61,30,2,4,11.64565658569336

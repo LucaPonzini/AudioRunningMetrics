@@ -1,0 +1,92 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "model_manifest_hash": "defdf28aad6a312d78d946ee4fc493e7bc73a8ad16ada0f50bdaab528c4baec2",
+    "primary_metric": "subject_balanced_mae",
+    "development_subjects": 49,
+    "development_windows": 25023,
+    "held_out_subjects": 12,
+    "experiments": {
+        "ridge_configurations": 72,
+        "random_forest_configurations": 48,
+        "svr_configurations": 12,
+        "residual_configurations": 12,
+        "feature_ablation_configurations": 22,
+        "selective_correction_strategies": 42,
+        "gct_supervised_ensembles": 65,
+        "total_supervised_configurations": 166,
+        "total_cross_validation_fits": 830,
+        "total_subject_evaluations": 8134,
+        "total_supervised_oof_predictions": 4153818,
+        "total_recorded_fit_time_s": 10012.698804565985,
+        "supervised_checkpoint_size_mb": 29.099684715270996
+    },
+    "selected_models": {
+        "cadence": {
+            "model": "Random Forest - Rhythmic Only",
+            "experiment_id": "1b97c4f245b92fbeb765e14656c3786a9891b53c00de8b01604e0502cc72c43d",
+            "features": 50,
+            "development_metrics": {
+                "n_windows": 25023.0,
+                "mae": 1.4451675241629658,
+                "rmse": 2.810691348182707,
+                "median_absolute_error": 0.8036114689836893,
+                "r2": 0.953185772575367,
+                "bias": -0.04347948177210293,
+                "pearson": 0.9764224211378838,
+                "spearman": 0.9792806140059753,
+                "n_subjects": 49.0,
+                "subject_balanced_mae": 1.684471591260739,
+                "subject_balanced_rmse": 3.4410304941897647,
+                "mean_subject_rmse": 2.660201486735813,
+                "subject_balanced_bias": 0.14355050761389795,
+                "worst_subject_mae": 8.029134412776399,
+                "median_subject_mae": 1.2442754793764936
+            }
+        },
+        "gct": {
+            "model": "Weighted Supervised Ensemble",
+            "features": 786,
+            "weights": {
+                "Ridge": 0.3,
+                "Random Forest": 0.5,
+                "SVR": 0.2
+            },
+            "component_experiment_ids": {
+                "Ridge": "cd61f6835ad1808d697b3e2d5f45c0a97a6d29baafd6336f9ef4cdbdf43d92be",
+                "Random Forest": "a2ba21b5422abd42b5dc226b353ed5e56ead2cc9c53eb57b29d0ebd6cdb3e290",
+                "SVR": "2eb364923e44a8129e77f08b8d992e8950e1219cbcb73b783b3a82465d4660a3"
+            },
+            "development_metrics": {
+                "n_windows": 25023.0,
+                "mae": 31.44707003854152,
+                "rmse": 39.59528364481904,
+                "median_absolute_error": 26.402813883035094,
+                "r2": 0.33439577403672904,
+                "bias": -2.1433452266046946,
+                "pearson": 0.5833468126088046,
+                "spearman": 0.5815969566641849,
+                "n_subjects": 49.0,
+                "subject_balanced_mae": 29.83963206445335,
+                "subject_balanced_rmse": 38.789878841295355,
+                "mean_subject_rmse": 34.95916058742137,
+                "subject_balanced_bias": -8.015972005019506,
+                "worst_subject_mae": 96.03182275735682,
+                "median_subject_mae": 25.791723081821363
+            }
+        }
+    },
+    "exported_artifacts": {
+        "model_manifest": "results/supervised_regression/final_model_manifest.json",
+        "manifest_hash": "results/supervised_regression/final_model_manifest.sha256",
+        "experiment_manifest": "results/supervised_regression/final_supervised_experiment_manifest.json",
+        "selected_oof_predictions": "results/supervised_regression/predictions/final_selected_oof_predictions.parquet"
+    },
+    "development_experiments_completed": true,
+    "final_model_selection_completed": true,
+    "model_configurations_frozen": true,
+    "final_models_fitted": false,
+    "held_out_evaluation_completed": false,
+    "test_set_used_for_model_selection": false
+}

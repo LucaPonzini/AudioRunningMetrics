@@ -1,0 +1,9 @@
+model,prediction_column,validity_column,envelope,method
+RMS Autocorrelation,rhythm_rms_acf_cadence,rhythm_rms_acf_valid,RMS,Autocorrelation
+Onset Autocorrelation,rhythm_onset_acf_cadence,rhythm_onset_acf_valid,Onset,Autocorrelation
+RMS Peak Count,rhythm_rms_peak_count_cadence,,RMS,Peak Count
+Onset Peak Count,rhythm_onset_peak_count_cadence,,Onset,Peak Count
+RMS IOI,rhythm_rms_ioi_cadence,rhythm_rms_ioi_valid,RMS,Inter-Onset Interval
+Onset IOI,rhythm_onset_ioi_cadence,rhythm_onset_ioi_valid,Onset,Inter-Onset Interval
+RMS Modulation,rhythm_rms_modulation_cadence,rhythm_rms_modulation_valid,RMS,Modulation Spectrum
+Onset Modulation,rhythm_onset_modulation_cadence,rhythm_onset_modulation_valid,Onset,Modulation Spectrum

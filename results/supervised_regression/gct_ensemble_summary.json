@@ -1,0 +1,580 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "primary_metric": "subject_balanced_mae",
+    "target": "gct",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "source_experiments": {
+        "Ridge": "cd61f6835ad1808d697b3e2d5f45c0a97a6d29baafd6336f9ef4cdbdf43d92be",
+        "Random Forest": "a2ba21b5422abd42b5dc226b353ed5e56ead2cc9c53eb57b29d0ebd6cdb3e290",
+        "SVR": "2eb364923e44a8129e77f08b8d992e8950e1219cbcb73b783b3a82465d4660a3"
+    },
+    "weight_grid_step": 0.1,
+    "ensemble_configurations": {
+        "Weighted | Ridge=0.0 | RF=0.1 | SVR=0.9": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.1,
+            "svr_weight": 0.9,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.2 | SVR=0.8": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.2,
+            "svr_weight": 0.8,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.3 | SVR=0.7": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.3,
+            "svr_weight": 0.7,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.4 | SVR=0.6": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.4,
+            "svr_weight": 0.6,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.5 | SVR=0.5": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.5,
+            "svr_weight": 0.5,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.6 | SVR=0.4": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.6,
+            "svr_weight": 0.4,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.7 | SVR=0.3": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.7,
+            "svr_weight": 0.3,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.8 | SVR=0.2": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.8,
+            "svr_weight": 0.2,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.0 | RF=0.9 | SVR=0.1": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.0,
+            "rf_weight": 0.9,
+            "svr_weight": 0.1,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.1 | RF=0.0 | SVR=0.9": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.0,
+            "svr_weight": 0.9,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.1 | RF=0.1 | SVR=0.8": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.1,
+            "svr_weight": 0.8,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.2 | SVR=0.7": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.2,
+            "svr_weight": 0.7,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.3 | SVR=0.6": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.3,
+            "svr_weight": 0.6,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.4 | SVR=0.5": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.4,
+            "svr_weight": 0.5,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.5 | SVR=0.4": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.5,
+            "svr_weight": 0.4,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.6 | SVR=0.3": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.6,
+            "svr_weight": 0.3,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.7 | SVR=0.2": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.7,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.8 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.8,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.1 | RF=0.9 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.1,
+            "rf_weight": 0.9,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.2 | RF=0.0 | SVR=0.8": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.0,
+            "svr_weight": 0.8,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.2 | RF=0.1 | SVR=0.7": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.1,
+            "svr_weight": 0.7,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.2 | RF=0.2 | SVR=0.6": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.2,
+            "svr_weight": 0.6,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.2 | RF=0.3 | SVR=0.5": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.3,
+            "svr_weight": 0.5,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.2 | RF=0.4 | SVR=0.4": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.4,
+            "svr_weight": 0.4,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.2 | RF=0.5 | SVR=0.3": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.5,
+            "svr_weight": 0.3,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.2 | RF=0.6 | SVR=0.2": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.6,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.2 | RF=0.7 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.7,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.2 | RF=0.8 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.2,
+            "rf_weight": 0.8,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.3 | RF=0.0 | SVR=0.7": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.0,
+            "svr_weight": 0.7,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.3 | RF=0.1 | SVR=0.6": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.1,
+            "svr_weight": 0.6,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.3 | RF=0.2 | SVR=0.5": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.2,
+            "svr_weight": 0.5,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.3 | RF=0.3 | SVR=0.4": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.3,
+            "svr_weight": 0.4,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.3 | RF=0.4 | SVR=0.3": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.4,
+            "svr_weight": 0.3,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.3 | RF=0.5 | SVR=0.2": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.5,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.3 | RF=0.6 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.6,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.3 | RF=0.7 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.7,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.4 | RF=0.0 | SVR=0.6": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.4,
+            "rf_weight": 0.0,
+            "svr_weight": 0.6,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.4 | RF=0.1 | SVR=0.5": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.4,
+            "rf_weight": 0.1,
+            "svr_weight": 0.5,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.4 | RF=0.2 | SVR=0.4": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.4,
+            "rf_weight": 0.2,
+            "svr_weight": 0.4,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.4 | RF=0.3 | SVR=0.3": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.4,
+            "rf_weight": 0.3,
+            "svr_weight": 0.3,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.4 | RF=0.4 | SVR=0.2": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.4,
+            "rf_weight": 0.4,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.4 | RF=0.5 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.4,
+            "rf_weight": 0.5,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.4 | RF=0.6 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.4,
+            "rf_weight": 0.6,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.5 | RF=0.0 | SVR=0.5": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.5,
+            "rf_weight": 0.0,
+            "svr_weight": 0.5,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.5 | RF=0.1 | SVR=0.4": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.5,
+            "rf_weight": 0.1,
+            "svr_weight": 0.4,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.5 | RF=0.2 | SVR=0.3": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.5,
+            "rf_weight": 0.2,
+            "svr_weight": 0.3,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.5 | RF=0.3 | SVR=0.2": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.5,
+            "rf_weight": 0.3,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.5 | RF=0.4 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.5,
+            "rf_weight": 0.4,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.5 | RF=0.5 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.5,
+            "rf_weight": 0.5,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.6 | RF=0.0 | SVR=0.4": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.6,
+            "rf_weight": 0.0,
+            "svr_weight": 0.4,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.6 | RF=0.1 | SVR=0.3": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.6,
+            "rf_weight": 0.1,
+            "svr_weight": 0.3,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.6 | RF=0.2 | SVR=0.2": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.6,
+            "rf_weight": 0.2,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.6 | RF=0.3 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.6,
+            "rf_weight": 0.3,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.6 | RF=0.4 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.6,
+            "rf_weight": 0.4,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.7 | RF=0.0 | SVR=0.3": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.7,
+            "rf_weight": 0.0,
+            "svr_weight": 0.3,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.7 | RF=0.1 | SVR=0.2": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.7,
+            "rf_weight": 0.1,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.7 | RF=0.2 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.7,
+            "rf_weight": 0.2,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.7 | RF=0.3 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.7,
+            "rf_weight": 0.3,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.8 | RF=0.0 | SVR=0.2": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.8,
+            "rf_weight": 0.0,
+            "svr_weight": 0.2,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.8 | RF=0.1 | SVR=0.1": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.8,
+            "rf_weight": 0.1,
+            "svr_weight": 0.1,
+            "active_models": 3
+        },
+        "Weighted | Ridge=0.8 | RF=0.2 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.8,
+            "rf_weight": 0.2,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.9 | RF=0.0 | SVR=0.1": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.9,
+            "rf_weight": 0.0,
+            "svr_weight": 0.1,
+            "active_models": 2
+        },
+        "Weighted | Ridge=0.9 | RF=0.1 | SVR=0.0": {
+            "strategy": "pairwise_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.9,
+            "rf_weight": 0.1,
+            "svr_weight": 0.0,
+            "active_models": 2
+        },
+        "Three-Model Uniform Mean": {
+            "strategy": "uniform_mean",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3333333333333333,
+            "rf_weight": 0.3333333333333333,
+            "svr_weight": 0.3333333333333333,
+            "active_models": 3
+        },
+        "Three-Model Median": {
+            "strategy": "median",
+            "aggregation": "median",
+            "ridge_weight": null,
+            "rf_weight": null,
+            "svr_weight": null,
+            "active_models": 3
+        }
+    },
+    "evaluated_ensembles": 65,
+    "evaluated_individual_models": 3,
+    "additional_model_fits": 0,
+    "best_baseline_macro_mae": 36.225324224014464,
+    "best_individual_rf_macro_mae": 31.306137696770456,
+    "best_ensemble": {
+        "model": "Weighted | Ridge=0.3 | RF=0.5 | SVR=0.2",
+        "configuration": {
+            "strategy": "three_model_weighted",
+            "aggregation": "weighted_mean",
+            "ridge_weight": 0.3,
+            "rf_weight": 0.5,
+            "svr_weight": 0.2,
+            "active_models": 3
+        },
+        "mae": 31.44707003854152,
+        "subject_balanced_mae": 29.83963206445335,
+        "rmse": 39.59528364481904,
+        "r2": 0.33439577403672904,
+        "worst_subject_mae": 96.03182275735682,
+        "improvement_over_rf_percentage": 4.684402932490739
+    },
+    "best_overall_model": {
+        "model": "Weighted | Ridge=0.3 | RF=0.5 | SVR=0.2",
+        "strategy": "three_model_weighted",
+        "subject_balanced_mae": 29.83963206445335
+    },
+    "oracle": {
+        "candidate_models": [
+            "Ridge",
+            "Random Forest",
+            "SVR"
+        ],
+        "subject_balanced_mae": 20.3586551876788,
+        "potential_improvement_over_rf_percentage": 34.9691252722657,
+        "deployable": false,
+        "uses_reference_annotations": true
+    },
+    "development_selection_exploratory": true,
+    "supervised_ensembles_completed": true,
+    "feature_ablation_completed": false,
+    "final_model_selection_completed": false,
+    "test_set_used": false
+}

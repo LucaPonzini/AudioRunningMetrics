@@ -1,0 +1,86 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "cv_hash": "d326f1e9bcb8cd04d98580d2e66591d35b4e8744d5f3ef44e2615fd7bfe7f8b8",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "n_splits": 5,
+    "primary_metric": "subject_balanced_mae",
+    "dummy_models": [
+        "Dummy Mean",
+        "Dummy Median",
+        "Dummy Subject-Balanced Median"
+    ],
+    "signal_models": {
+        "RMS Autocorrelation": {
+            "prediction_column": "rhythm_rms_acf_cadence",
+            "validity_column": "rhythm_rms_acf_valid",
+            "envelope": "RMS",
+            "method": "Autocorrelation"
+        },
+        "Onset Autocorrelation": {
+            "prediction_column": "rhythm_onset_acf_cadence",
+            "validity_column": "rhythm_onset_acf_valid",
+            "envelope": "Onset",
+            "method": "Autocorrelation"
+        },
+        "RMS Peak Count": {
+            "prediction_column": "rhythm_rms_peak_count_cadence",
+            "validity_column": null,
+            "envelope": "RMS",
+            "method": "Peak Count"
+        },
+        "Onset Peak Count": {
+            "prediction_column": "rhythm_onset_peak_count_cadence",
+            "validity_column": null,
+            "envelope": "Onset",
+            "method": "Peak Count"
+        },
+        "RMS IOI": {
+            "prediction_column": "rhythm_rms_ioi_cadence",
+            "validity_column": "rhythm_rms_ioi_valid",
+            "envelope": "RMS",
+            "method": "Inter-Onset Interval"
+        },
+        "Onset IOI": {
+            "prediction_column": "rhythm_onset_ioi_cadence",
+            "validity_column": "rhythm_onset_ioi_valid",
+            "envelope": "Onset",
+            "method": "Inter-Onset Interval"
+        },
+        "RMS Modulation": {
+            "prediction_column": "rhythm_rms_modulation_cadence",
+            "validity_column": "rhythm_rms_modulation_valid",
+            "envelope": "RMS",
+            "method": "Modulation Spectrum"
+        },
+        "Onset Modulation": {
+            "prediction_column": "rhythm_onset_modulation_cadence",
+            "validity_column": "rhythm_onset_modulation_valid",
+            "envelope": "Onset",
+            "method": "Modulation Spectrum"
+        }
+    },
+    "evaluated_configurations": 14,
+    "total_oof_predictions": 350322,
+    "cadence_validity_range": [
+        100.0,
+        250.0
+    ],
+    "fallback_strategy": "training_fold_subject_balanced_median",
+    "best_dummy_models": {
+        "cadence": {
+            "model": "Dummy Subject-Balanced Median",
+            "subject_balanced_mae": 11.394106268704459
+        },
+        "gct": {
+            "model": "Dummy Subject-Balanced Median",
+            "subject_balanced_mae": 36.316849292846165
+        }
+    },
+    "provisional_best_signal_model": "RMS Modulation",
+    "provisional_best_signal_macro_mae": 2.7800407535327833,
+    "signal_model_selection_finalized": false,
+    "cadence_only_gct_baseline_evaluated": false,
+    "test_set_used": false
+}

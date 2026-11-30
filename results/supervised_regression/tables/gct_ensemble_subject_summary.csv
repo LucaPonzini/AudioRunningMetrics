@@ -1,0 +1,4 @@
+reference_model,ensemble,subjects,improved_subjects,worsened_subjects,unchanged_subjects,mean_mae_reduction,median_mae_reduction,maximum_improvement,maximum_worsening
+Ridge,Weighted | Ridge=0.3 | RF=0.5 | SVR=0.2,49,29,20,0,3.1062278378955455,2.2155247479653575,33.06384568384896,19.568848110957465
+Random Forest,Weighted | Ridge=0.3 | RF=0.5 | SVR=0.2,49,30,19,0,1.4665056323171097,1.6626074910089308,14.43843602027603,10.370648122965285
+SVR,Weighted | Ridge=0.3 | RF=0.5 | SVR=0.2,49,31,18,0,1.792561918179415,1.6099653804353942,22.498148419523403,22.340751867315802

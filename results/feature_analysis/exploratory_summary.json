@@ -1,0 +1,31 @@
+{
+    "dataset_config_hash": "a3d63290913c0b13623bab9a07329b6973291b3efa5936d784df68eb2a2474a0",
+    "split_hash": "4f839b0e5c74e80ba5921c1e2f5142bb2f1eb47077f8ef2d2c61953af6114b41",
+    "development_windows": 25023,
+    "development_subjects": 49,
+    "analyzed_features": 770,
+    "high_skewness_features": 161,
+    "high_kurtosis_features": 142,
+    "near_constant_threshold": 0.99,
+    "near_constant_features": [
+        "rhythm_rms_ioi_valid",
+        "rhythm_rms_acf_valid",
+        "rhythm_onset_ioi_valid_ratio"
+    ],
+    "outlier_thresholds": [
+        3.0,
+        5.0,
+        10.0
+    ],
+    "unique_feature_pairs": 296065,
+    "strongly_correlated_pairs": 1728,
+    "redundancy_thresholds": [
+        0.7,
+        0.9,
+        0.95,
+        0.99
+    ],
+    "outlier_removal_applied": false,
+    "redundancy_removal_applied": false,
+    "test_set_used": false
+}
