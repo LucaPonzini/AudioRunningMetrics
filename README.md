@@ -1,334 +1,586 @@
-# Audio-Based Estimation of Running Biomechanics
 
-### A Subject-Independent Approach to Cadence and Ground Contact Time Prediction
+# AudioRunningMetrics
 
-**Author:** Luca Ponzini  
-**University:** Università degli Studi di Milano  
-**Degree:** MSc in Computer Science  
-**Course:** Audio Pattern Recognition  
-**Academic Year:** 2026/2027
+## Audio-Based Estimation of Running Biomechanics
 
-## Overview
+A Subject-Independent Approach to Cadence and Ground Contact Time Prediction.
 
-This project investigates the feasibility of estimating running biomechanics exclusively from acoustic recordings, without requiring wearable sensors as model inputs.
+Academic research project developed for the Audio Pattern Recognition course of the MSc in Computer Science at Università degli Studi di Milano, academic year 2026/2027.
 
-Using the SoundTrackDB dataset, the proposed methodology combines digital signal processing, acoustic feature extraction, exploratory data analysis, unsupervised learning, supervised regression, and explainable artificial intelligence.
+---
 
-Two biomechanical parameters are investigated:
+## Scientific Report
 
-- **Cadence:** number of steps per minute (spm).
-- **Ground Contact Time (GCT):** duration of foot-ground contact, expressed in milliseconds (ms).
+The complete scientific report describes the methodology, experimental protocol, predictive performance, explainability analysis, and limitations of the proposed approach.
 
-The experimental protocol is designed to evaluate generalization to previously unseen runners through a subject-independent development and held-out evaluation strategy.
+**[Read the scientific report (PDF)](report/AudioRunningMetrics.pdf)**
 
-## Research Objectives
+---
 
-- Investigate the relationship between running sounds and biomechanical parameters.
-- Extract informative acoustic descriptors from multiple signal domains.
-- Explore the structure of the acoustic feature space through PCA and K-means clustering.
-- Compare signal-processing baselines and machine learning regression models.
-- Evaluate predictive performance on previously unseen subjects.
-- Interpret model predictions through global and local explainability methods.
-- Investigate prediction errors, uncertainty, and methodological limitations.
+## Project Overview
+
+This project investigates the feasibility of estimating running biomechanics directly from audio recordings using digital signal processing, handcrafted acoustic features, machine learning, and explainable artificial intelligence.
+
+Two biomechanical parameters are considered:
+
+- **Running cadence (spm):** number of steps performed per minute.
+- **Ground contact time (ms):** duration of foot-ground contact during each step.
+
+Cadence is directly associated with the periodic structure of running footsteps, whereas ground contact time must be inferred indirectly from acoustic characteristics associated with foot-ground interactions.
+
+The main research question is whether acoustic descriptors can provide reliable estimates of these parameters for previously unseen runners.
+
+## Objectives
+
+- Investigate the acoustic properties of treadmill running recordings.
+- Extract complementary features from multiple signal domains.
+- Explore the structure of the acoustic feature space through correlation analysis, PCA, and K-means clustering.
+- Compare acoustic baselines and supervised regression models.
+- Evaluate predictive performance under a subject-independent protocol.
+- Investigate model behavior through global and local explainability techniques.
+
+---
 
 ## Dataset
 
-The project uses [SoundTrackDB](https://github.com/Columbia-ICSL/SoundTrackDB), developed by the Columbia Intelligent and Connected Systems Lab.
+The experiments are conducted using [SoundTrackDB](https://github.com/Columbia-ICSL/SoundTrackDB), a dataset of treadmill running recordings introduced by Nie et al. (2025).
 
-The original dataset contains approximately 40 hours of treadmill running audio, collected from 61 participants across 363 running sessions in 13 public gyms.
+### Dataset Summary
 
-| Dataset characteristic | Value |
+| Property | Value |
 |---|---:|
 | Participants | 61 |
 | Recording sessions | 363 |
-| Valid audio windows | 27,373 |
+| Extracted audio windows | 27,463 |
+| Accepted audio windows | 27,373 |
+| Rejected audio windows | 90 |
+| Acceptance rate | 99.67% |
+| Accepted audio duration | Approximately 38 hours |
+| Sampling rate | 16,000 Hz |
 | Window duration | 5 seconds |
-| Audio sampling rate | 16,000 Hz |
-| Extracted acoustic features | 775 |
-| Development subjects | 49 |
-| Held-out test subjects | 12 |
-| Development windows | 25,023 |
-| Held-out test windows | 2,350 |
+| Original acoustic descriptors | 775 |
+| Extended feature representation | 786 |
 
-Cadence and ground contact time reference values are derived from the YOLO-based annotations provided by SoundTrackDB.
+YOLO-based biomechanical annotations are used as the primary reference for cadence and ground contact time.
 
-The original recordings and the complete generated feature matrix are not distributed through this repository.
+Window-level regression targets are obtained by aggregating valid reference annotations using the median.
 
-## Methodology
+Reference annotations are treated as measurement estimates rather than error-free biomechanical ground truth.
 
-The experimental pipeline consists of six sequential stages:
+Raw recordings and the complete extracted feature matrix are not distributed with this repository.
 
-1. Dataset exploration and annotation quality assessment.
-2. Audio preprocessing, segmentation, and acoustic feature extraction.
-3. Exploratory feature analysis, dimensionality reduction, and clustering.
-4. Supervised regression, model selection, and ablation studies.
-5. Subject-independent held-out evaluation and uncertainty estimation.
-6. Global and local model explainability.
+---
 
-### Acoustic Feature Extraction
+## Experimental Pipeline
 
-The original feature representation contains 775 acoustic descriptors.
+```text
+SoundTrackDB
+     |
+     v
+Dataset Exploration
+     |
+     v
+Audio Preprocessing
+     |
+     v
+Acoustic Feature Extraction
+     |
+     v
+Subject-Independent Partition
+     |
+     +-------------------------+
+     |                         |
+     v                         v
+Development Set           Held-Out Set
+     |
+     v
+Feature Analysis
+PCA and K-means
+     |
+     v
+Grouped Cross-Validation
+Model Selection
+     |
+     v
+Final Model Fitting
+     |                         |
+     +-------------------------+
+                  |
+                  v
+         Held-Out Evaluation
+                  |
+                  v
+         Model Explainability
+```
 
-| Feature domain | Number of features |
+## Audio Preprocessing
+
+Audio recordings are decoded and converted into a consistent representation before feature extraction.
+
+| Parameter | Configuration |
+|---|---|
+| Audio channels | Mono |
+| Sampling rate | 16 kHz |
+| Window duration | 5 seconds |
+| Window overlap | None |
+| FFT size | 512 samples |
+| STFT frame duration | 32 ms |
+| STFT hop duration | 10 ms |
+| Mel filters | 64 |
+| MFCC coefficients | 20 |
+| Delta width | 9 frames |
+
+Annotation quality requirements include:
+
+- Cadence between 100 and 250 spm.
+- Ground contact time between 100 and 500 ms.
+- At least six valid measurements per target.
+- Minimum valid annotation ratio of 80%.
+- Minimum temporal coverage of 70%.
+
+Subject identifiers, session identifiers, reference targets, and annotation quality indicators are excluded from the predictive feature vectors.
+
+## Acoustic Feature Extraction
+
+The original representation contains 775 handcrafted acoustic descriptors.
+
+| Feature family | Features |
 |---|---:|
-| Temporal | 26 |
+| Temporal and statistical | 26 |
 | Spectral | 152 |
 | Log-Mel | 256 |
 | MFCC | 80 |
 | Delta MFCC | 80 |
-| Delta-Delta MFCC | 80 |
-| Rhythmic | 50 |
+| Delta-delta MFCC | 80 |
+| Rhythmic and periodicity | 50 |
 | Impact-related | 51 |
 | **Total** | **775** |
 
-Additional agreement features derived from acoustic cadence estimators extend the feature representation to 786 dimensions.
+An additional set of 11 acoustic estimator agreement descriptors is introduced during supervised regression, resulting in an extended representation of 786 features.
 
-Impact-related descriptors characterize acoustic transients and should not be interpreted as direct physical measurements of ground contact time.
+Rhythmic descriptors are derived from RMS energy and onset-strength envelopes using:
 
-### Exploratory Analysis
+- Autocorrelation.
+- Inter-onset intervals.
+- Peak statistics.
+- Modulation spectrum analysis.
 
-Principal Component Analysis and K-means clustering are applied to investigate the structure of the development feature space.
+Impact-related descriptors characterize the temporal shape, prominence, energy distribution, and duration of acoustic impact candidates.
 
-The selected clustering configuration identifies two acoustic clusters, which are interpreted as patterns of acoustic variability rather than validated biomechanical running styles.
+Acoustic impact duration is not assumed to be equivalent to physical ground contact time.
 
-### Supervised Regression
+---
 
-The investigated approaches include:
+## Subject-Independent Evaluation
 
-- Signal-processing cadence estimators.
-- Dummy regression baselines.
+Participants are assigned to mutually exclusive development and held-out sets.
+
+| Partition | Subjects | Sessions | Windows |
+|---|---:|---:|---:|
+| Development | 49 | 324 | 25,023 |
+| Held-out | 12 | 39 | 2,350 |
+| **Total** | **61** | **363** | **27,373** |
+
+Model selection is conducted using five-fold grouped cross-validation on the development set.
+
+Subject identifiers define the cross-validation groups, preventing windows from the same participant from appearing in both training and validation folds.
+
+Data-dependent preprocessing operations are fitted within the training portion of each fold.
+
+The held-out participants are excluded from model fitting and hyperparameter selection.
+
+The primary evaluation metric is subject-balanced mean absolute error (Macro-MAE), which assigns equal importance to each participant regardless of the number of available audio windows.
+
+---
+
+## Exploratory Feature Analysis
+
+The acoustic feature representation is investigated through:
+
+- Feature variability analysis.
+- Pearson and Spearman correlations.
+- Within-subject and between-subject relationships.
+- Feature redundancy analysis.
+- Principal component analysis.
+- K-means clustering.
+- Cluster stability and composition analysis.
+
+The selected K-means configuration contains two clusters and achieves a silhouette score of approximately 0.308.
+
+The resulting clusters are interpreted as patterns of acoustic variability rather than confirmed biomechanical running styles.
+
+![K-means clustering](results/feature_analysis/figures/kmeans_pca_clusters.png)
+
+---
+
+## Supervised Regression
+
+The supervised experiments compare conventional linear and nonlinear regression approaches:
+
 - Ridge Regression.
 - Random Forest Regression.
-- Support Vector Regression.
-- Feature ablation experiments.
-- Residual learning.
-- Selective prediction.
+- Support Vector Regression (SVR).
 - Weighted regression ensembles.
 
-Model selection is performed using subject-grouped cross-validation on the development set.
+The experimental analysis also includes:
 
-The primary evaluation metric is subject-balanced Mean Absolute Error, which assigns equal importance to each participant.
+- Acoustic and non-acoustic baselines.
+- Feature-family ablation experiments.
+- Alternative feature representations.
+- Dimensionality reduction experiments.
+- Hyperparameter selection.
+- Out-of-fold prediction analysis.
+- Ensemble weight selection.
 
-### Final Models
+A total of 166 supervised configurations and 830 cross-validation fits are evaluated during model development.
 
-| Target | Final model | Input features |
-|---|---|---:|
-| Cadence | Random Forest | 50 |
-| Ground Contact Time | Weighted ensemble | 786 |
+### Final Cadence Model
 
-The GCT ensemble combines Ridge Regression, Random Forest, and Support Vector Regression with weights of 0.30, 0.50, and 0.20, respectively.
+Random Forest Regression using the rhythmic feature representation.
 
-All final model configurations are frozen before held-out evaluation.
+| Parameter | Value |
+|---|---|
+| Input features | 50 |
+| Number of trees | 300 |
+| Maximum depth | 10 |
+| Minimum samples per leaf | 2 |
+| Maximum features | 0.3 |
+
+### Final Ground Contact Time Model
+
+A weighted ensemble using the extended acoustic feature representation.
+
+| Component | Weight |
+|---|---:|
+| Ridge Regression | 0.30 |
+| Random Forest Regression | 0.50 |
+| Support Vector Regression | 0.20 |
+
+The ensemble receives 786 input descriptors before removal of constant features.
+
+The final component configurations are:
+
+- Ridge: alpha = 10.
+- Random Forest: 300 trees, maximum depth = 10, minimum samples per leaf = 5, max_features = sqrt.
+- SVR: RBF kernel, C = 50, epsilon = 10, gamma = scale.
+
+Final models are fitted using development subjects only.
+
+---
 
 ## Experimental Results
 
-The following results are obtained on the independent held-out test set containing 12 previously unseen subjects.
+### Held-Out Performance
 
-| Metric | Cadence | Ground Contact Time |
+Final predictive performance is evaluated on 12 previously unseen participants.
+
+| Target | Model | MAE | Macro-MAE | RMSE | R² |
+|---|---|---:|---:|---:|---:|
+| Cadence | Random Forest | 1.73 | 1.69 | 2.73 | 0.948 |
+| GCT | Weighted Ensemble | 25.73 | 27.12 | 32.09 | 0.402 |
+
+Cadence errors are expressed in steps per minute, while ground contact time errors are expressed in milliseconds.
+
+### Comparison with Baselines
+
+| Target | Approach | Macro-MAE |
+|---|---|---:|
+| Cadence | Dummy baseline | 9.84 spm |
+| Cadence | Acoustic median baseline | 2.50 spm |
+| Cadence | Random Forest | **1.69 spm** |
+| GCT | Dummy baseline | 30.28 ms |
+| GCT | Cadence-only linear baseline | 30.05 ms |
+| GCT | Ridge Regression | 32.78 ms |
+| GCT | Random Forest | 27.34 ms |
+| GCT | Support Vector Regression | 27.15 ms |
+| GCT | Weighted Ensemble | **27.12 ms** |
+
+### Statistical Uncertainty
+
+Subject-level bootstrap resampling is used to estimate uncertainty in predictive performance.
+
+| Target | Macro-MAE | 95% Confidence Interval |
 |---|---:|---:|
-| MAE | 1.7288 spm | 25.7287 ms |
-| Subject-balanced MAE | 1.6870 spm | 27.1216 ms |
-| RMSE | 2.7325 spm | 32.0882 ms |
-| R² | 0.9479 | 0.4022 |
-| Relative macro MAE reduction against baseline | 32.57% | 9.75% |
+| Cadence | 1.69 spm | [1.38, 2.03] |
+| GCT | 27.12 ms | [20.94, 34.17] |
 
-The 95% subject-bootstrap confidence intervals for subject-balanced MAE are:
+The cadence model improves upon the acoustic median baseline by approximately 32.57% in subject-balanced MAE.
 
-- Cadence: [1.3777, 2.0309] spm.
-- Ground Contact Time: [20.9381, 34.1720] ms.
+The GCT ensemble improves upon the cadence-only baseline by approximately 9.75%, although the corresponding paired bootstrap confidence interval includes zero.
 
-The results demonstrate substantially stronger predictive performance for cadence than for ground contact time.
-
-Although the final GCT ensemble improves the point estimate of subject-balanced MAE relative to the selected baseline, the paired bootstrap confidence interval includes zero. This improvement should therefore be interpreted cautiously.
+Therefore, the GCT improvement over this baseline is not statistically conclusive.
 
 ### Predicted vs. Reference Values
 
-![Held-out predictive performance](results/held_out_evaluation/figures/01_predicted_vs_reference.png)
+![Held-out predictions](results/held_out_evaluation/figures/01_predicted_vs_reference.png)
 
-### Acoustic Feature Space
-
-![PCA and K-means clustering](results/feature_analysis/figures/kmeans_pca_clusters.png)
+---
 
 ## Model Explainability
 
-The project investigates model behavior using complementary explainability methods:
+The explainability analysis investigates the acoustic information used by the selected regression models.
+
+The following methods are employed:
 
 - Random Forest impurity-based feature importance.
 - Standardized Ridge regression coefficients.
 - Grouped permutation importance.
 - TreeSHAP.
-- Linear SHAP.
-- Exact grouped interventional Shapley values.
+- Analytical interventional Linear SHAP.
+- Exact grouped interventional Shapley values for the GCT ensemble.
+- Local prediction and failure analysis.
 
-Local prediction explanations and failure-case analyses complement the global importance estimates.
+### Cadence
 
-For cadence, rhythmic modulation features represent the dominant source of predictive information.
+Rhythmic modulation descriptors represent the dominant source of predictive information.
 
-For ground contact time, predictive information is distributed across several acoustic domains, with spectral descriptors receiving the highest grouped Shapley importance in the final ensemble.
+Grouped permutation importance and SHAP analysis identify modulation spectrum and autocorrelation descriptors as the most influential rhythmic feature groups.
+
+### Ground Contact Time
+
+GCT prediction depends on multiple complementary acoustic feature families.
+
+Grouped Shapley analysis of the complete ensemble identifies spectral, cepstral, temporal, and Log-Mel descriptors as the principal contributors.
+
+Unlike cadence, GCT cannot be reliably characterized through acoustic periodicity alone.
+
+### Grouped Permutation Importance
 
 ![Grouped permutation importance](results/explainability/figures/04_grouped_permutation_importance.png)
 
-Explainability results describe predictive associations and model behavior, not causal biomechanical relationships.
+Explainability results describe predictive associations and model dependencies rather than causal biomechanical mechanisms.
+
+---
 
 ## Repository Structure
 
 ```text
-AudioPatternRecognition/
-├── data/
-│   └── processed/
-│       ├── features/
-│       └── splits/
-├── notebooks/
-│   ├── 01_dataset_exploration.ipynb
-│   ├── 02_feature_extraction.ipynb
-│   ├── 03_feature_analysis.ipynb
-│   ├── 04_supervised_regression.ipynb
-│   ├── 05_held_out_evaluation.ipynb
-│   └── 06_explainability.ipynb
-├── results/
-│   ├── eda/
-│   ├── features/
-│   ├── feature_analysis/
-│   ├── supervised_regression/
-│   ├── held_out_evaluation/
-│   └── explainability/
-├── licenses/
-├── report/
-├── requirements.txt
-├── .python-version
-├── .gitignore
-└── README.md
+AudioRunningMetrics/
+|
+|-- data/
+|   `-- processed/
+|       |-- features/
+|       `-- splits/
+|
+|-- licenses/
+|   `-- SoundTrackDB-LICENSE.txt
+|
+|-- notebooks/
+|   |-- 01_dataset_exploration.ipynb
+|   |-- 02_feature_extraction.ipynb
+|   |-- 03_feature_analysis.ipynb
+|   |-- 04_supervised_regression.ipynb
+|   |-- 05_held_out_evaluation.ipynb
+|   `-- 06_explainability.ipynb
+|
+|-- results/
+|   |-- eda/
+|   |-- features/
+|   |-- feature_analysis/
+|   |-- supervised_regression/
+|   |-- held_out_evaluation/
+|   `-- explainability/
+|
+|-- report/
+|   `-- AudioRunningMetrics.pdf
+|
+|-- .gitignore
+|-- .python-version
+|-- requirements.txt
+`-- README.md
 ```
+
+The results directory contains exported experimental tables, figures, predictions, model artifacts, and reproducibility information.
+
+Large raw data files and the complete extracted feature matrix are excluded from version control.
+
+## Notebook Overview
+
+| Notebook | Description |
+|---|---|
+| 01 - Dataset Exploration | Dataset structure, annotation quality, audio analysis, and synchronization investigation |
+| 02 - Feature Extraction | Audio preprocessing, window segmentation, acoustic descriptors, and target construction |
+| 03 - Feature Analysis | Subject partitioning, correlation analysis, PCA, and K-means clustering |
+| 04 - Supervised Regression | Baselines, model comparison, ablation studies, hyperparameter selection, and ensemble development |
+| 05 - Held-Out Evaluation | Final model fitting, independent evaluation, bootstrap uncertainty, and error analysis |
+| 06 - Explainability | Global and local model interpretation, grouped importance, SHAP, and failure analysis |
+
+The original notebook outputs are preserved to document the experimental results.
+
+---
 
 ## Installation
 
-The original experiments were conducted on macOS using Python 3.12.0 and FFmpeg 9.1.
+### Requirements
 
-The exact Python environment is recorded in `requirements.txt`.
+- Python 3.12.
+- FFmpeg.
+- Git.
+- Jupyter Notebook or Visual Studio Code with Jupyter support.
 
-Create and activate a virtual environment:
+The original experiments were conducted on macOS using Apple Silicon.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/LucaPonzini/AudioRunningMetrics.git
+cd AudioRunningMetrics
+```
+
+### Create a Virtual Environment
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install the Python dependencies:
+### Install Python Dependencies
 
 ```bash
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Install FFmpeg separately. On macOS, Homebrew can be used:
+The requirements file records the original experimental environment.
+
+Compatibility with other operating systems and Python versions has not been independently validated.
+
+### Install FFmpeg
+
+On macOS, using Homebrew:
 
 ```bash
 brew install ffmpeg
 ```
 
-Verify the environment:
+Verify the installation:
 
 ```bash
-python --version
 ffmpeg -version
 ```
 
-The dependency snapshot reflects the original macOS environment. Installation on other operating systems may require platform-specific adjustments.
+### Download the Dataset
 
-## Dataset Preparation
-
-From the repository root, download the original SoundTrackDB dataset:
+The original dataset must be obtained separately from its official repository, subject to the applicable access and usage conditions.
 
 ```bash
 mkdir -p data/raw
 
 git clone https://github.com/Columbia-ICSL/SoundTrackDB.git \
     data/raw/SoundTrackDB
-```
 
-Check out the exact dataset revision used in the experiments:
-
-```bash
 git -C data/raw/SoundTrackDB checkout \
     aac7a16f7122f5d9ca66a9eba276b7b8efd13856
 ```
 
-The expected dataset location is:
+Follow the official SoundTrackDB instructions to obtain any additional required recordings and annotations.
 
-```text
-data/raw/SoundTrackDB/
+### Launch Jupyter
+
+```bash
+jupyter notebook
 ```
 
-Refer to the original SoundTrackDB documentation for dataset organization and usage conditions.
+Alternatively, open the repository in Visual Studio Code and select the Python interpreter associated with the virtual environment.
+
+---
 
 ## Reproducing the Experiments
 
-Open the notebooks using VS Code or Jupyter with the configured Python environment.
+The notebooks are intended to be executed in numerical order:
 
-Execute the notebooks sequentially:
+1. Dataset Exploration.
+2. Feature Extraction.
+3. Feature Analysis.
+4. Supervised Regression.
+5. Held-Out Evaluation.
+6. Explainability.
 
-| Notebook | Purpose |
-|---|---|
-| 01 | Dataset exploration and annotation analysis |
-| 02 | Audio segmentation and acoustic feature extraction |
-| 03 | Feature analysis, PCA, and K-means clustering |
-| 04 | Supervised regression and model selection |
-| 05 | Held-out evaluation and bootstrap analysis |
-| 06 | Model explainability and failure analysis |
+Before execution, verify that:
 
-The original notebook outputs are preserved to document the completed experiments.
+- The original dataset is available in the expected directory.
+- Notebook project paths correspond to the local installation.
+- The required Python dependencies are installed.
+- FFmpeg is available.
+- Sufficient disk space and computational resources are available.
 
-The repository retains feature configurations, subject assignments, experimental results, fitted models, and integrity manifests.
+The complete acoustic feature matrix must be regenerated through Notebook 02 or restored from an authorized local copy.
 
-The complete feature matrix must be regenerated or restored before executing downstream notebooks.
+The subject assignments and experimental configuration are preserved to maintain consistency with the reported evaluation protocol.
 
-Exact recovery of archived artifacts may depend on the original software environment, numerical implementation, and serialization behavior. Integrity checks should not be bypassed when regenerated artifacts differ from archived versions.
+Random seeds, configuration files, artifact inventories, and integrity checks are used to support reproducibility.
 
-## Reproducibility and Experimental Integrity
+The archived experimental artifacts may contain fingerprints associated with the original execution environment. Regenerating upstream artifacts may require rebuilding dependent results and manifests consistently.
 
-The experimental workflow incorporates:
+Integrity checks should not be bypassed to force compatibility between different experimental runs.
 
-- Fixed random seeds.
-- Subject-independent data partitioning.
-- Grouped cross-validation.
-- Development-only model selection.
-- Frozen final model configurations.
-- Subject-level bootstrap confidence intervals.
-- Artifact inventories and SHA-256 integrity verification.
-- Prediction reconstruction and SHAP additivity checks.
+A complete end-to-end reproduction from a clean clone has not been independently validated.
 
-The held-out evaluation and explainability stages do not introduce additional model tuning.
+---
+
+## Main Findings
+
+- Cadence can be estimated accurately from periodic acoustic patterns.
+- Rhythmic modulation and autocorrelation provide highly informative cadence descriptors.
+- Ground contact time estimation is substantially more challenging.
+- GCT prediction benefits from complementary spectral, cepstral, temporal, and Log-Mel information.
+- The GCT ensemble provides a modest improvement over the cadence-only baseline, with considerable statistical uncertainty.
+- Subject-independent evaluation reveals variability in predictive performance across runners.
+- Explainability analysis helps characterize model dependencies and identify shared prediction failures.
 
 ## Limitations
 
-- Audio recordings are collected under treadmill running conditions.
-- Generalization to outdoor running has not been established.
-- Ground contact time is estimated indirectly from acoustic characteristics.
-- Reference annotations may contain measurement and synchronization uncertainty.
-- The number of independent participants remains limited.
-- The GCT model exhibits systematic underestimation on the held-out set.
-- Feature importance and Shapley values do not establish causal relationships.
-- Cross-platform reproducibility has not been independently verified.
+- Ground contact time is inferred indirectly from acoustic observations.
+- Acoustic impact duration is not equivalent to physical foot-ground contact duration.
+- Recording conditions, treadmill characteristics, footwear, and background noise may influence acoustic descriptors.
+- Reference annotations may contain measurement and synchronization errors.
+- The independent evaluation includes only 12 held-out participants.
+- Bootstrap confidence intervals are conditional on the fitted models and do not capture training-set variability.
+- Correlated acoustic descriptors complicate individual feature attribution.
+- The grouped Shapley analysis depends on a limited empirical background sample.
+- Generalization to outdoor running and other recording environments has not been established.
 
-## Scientific Report
+## Future Work
 
-The accompanying scientific report is being prepared using the IEEE conference paper format.
+Potential extensions include:
+
+- Improved audio-reference synchronization.
+- Alternative acoustic and time-frequency representations.
+- Learned audio embeddings.
+- Improved estimation of impact-related characteristics.
+- Evaluation across additional participants and recording environments.
+- Investigation of outdoor running applications.
+- Real-time audio-based running metric estimation.
+
+---
 
 ## Dataset Attribution
 
-This project builds upon SoundTrackDB and the following publication:
+This project uses SoundTrackDB, introduced in:
 
-J. Nie, Y. Fan, Z. Xuan, M. Zhao, R. Wan, M. Preindl, and X. Jiang, “SoundTrack: A Contactless Mobile Solution for Real-time Running Metric Estimation for Treadmill Running in the Wild,” Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies, vol. 9, no. 2, Article 42, June 2025.
+J. Nie, Y. Fan, Z. Xuan, M. Zhao, R. Wan, M. Preindl, and X. Jiang.
 
-DOI: https://doi.org/10.1145/3729486
+"SoundTrack: A Contactless Mobile Solution for Real-time Running Metric Estimation for Treadmill Running in the Wild."
 
-Original repository: https://github.com/Columbia-ICSL/SoundTrackDB
+Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies, vol. 9, no. 2, Article 42, 2025.
 
-The original SoundTrackDB repository includes an MIT license, preserved in `licenses/SoundTrackDB-LICENSE.txt`.
+- DOI: https://doi.org/10.1145/3729486
+- Official repository: https://github.com/Columbia-ICSL/SoundTrackDB
+
+The original SoundTrackDB software license is retained in the `licenses/` directory.
+
+Dataset access, use, and redistribution remain subject to the conditions established by the original authors.
+
+The complete scientific bibliography is available in the accompanying report.
+
+---
 
 ## Author
 
-Luca Ponzini
+**Luca Ponzini**
 
-MSc Computer Science — Università degli Studi di Milano
+MSc Computer Science
 
-Academic research project developed for the Audio Pattern Recognition course.
+Università degli Studi di Milano
+
+Academic research project developed for the Audio Pattern Recognition course, academic year 2026/2027.
